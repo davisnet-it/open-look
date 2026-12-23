@@ -192,7 +192,7 @@ typedef struct sel_client_info {
 } Sel_client_info;
 
 
-#if !defined(__linux__) || defined(__DEFINE_SEL_IMPL_VARS)
+#if (!defined(__linux__) && !defined(__FreeBSD__)) || defined(__DEFINE_SEL_IMPL_VARS)
 XContext  selCtx;
 XContext  reqCtx;
 XContext  targetCtx;

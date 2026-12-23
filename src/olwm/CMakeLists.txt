@@ -59,3 +59,11 @@ target_link_libraries(olwm
 
 # Optional: install target
 install(TARGETS olwm RUNTIME DESTINATION bin)
+
+# Preserve compatibility with legacy OLWM declarations on FreeBSD/Clang.
+if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD" AND
+   CMAKE_C_COMPILER_ID MATCHES "Clang")
+    set_property(SOURCE virtual-desktop.c desktop-protocol.c session.c
+        APPEND PROPERTY COMPILE_OPTIONS
+        -Wno-error=deprecated-non-prototype)
+endif()

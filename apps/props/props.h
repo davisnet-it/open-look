@@ -46,7 +46,7 @@ extern Panel_item apply_button[TOTAL_PANELS + 1];
 extern Panel_item reset_button[TOTAL_PANELS + 1];
 extern int  showing_factory;
 extern Display *dsp;
-extern char *strtok();
+#include <string.h>
 extern int color;
 
 extern Description *allocate_desc_struct();

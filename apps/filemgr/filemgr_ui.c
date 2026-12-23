@@ -883,7 +883,7 @@ filemgr_waste_pane_menu_create(caddr_t ip, Xv_opaque owner)
 	extern Menu_item	fm_cut_like_dnd(Menu_item, Menu_generate);
 	extern Menu_item	fm_copy_like_dnd(Menu_item, Menu_generate);
 	extern Menu_item	paste_like_dnd_from_menu(Menu_item, Menu_generate);
-	extern Menu_item	undelete(Menu_item, Menu_generate);
+	extern Menu_item	fm_undelete(Menu_item, Menu_generate);
 	extern Menu_item	fm_delete_object(Menu_item, Menu_generate);
 	Xv_opaque	obj;
 
@@ -955,7 +955,7 @@ filemgr_waste_pane_menu_create(caddr_t ip, Xv_opaque owner)
             (Attr_attribute)(MENU_STRING),
             (Attr_attribute)(dgettext("SUNW_DESKSET_FM_LABEL", "Undelete")),
             (Attr_attribute)(MENU_GEN_PROC),
-            (Attr_attribute)(undelete),
+            (Attr_attribute)(fm_undelete),
             (Attr_attribute)(NULL),
             (Attr_attribute)(MENU_ITEM),
             (Attr_attribute)(XV_KEY_DATA),
@@ -1084,7 +1084,7 @@ filemgr_waste_edit_menu_create(caddr_t ip, Xv_opaque owner)
 	extern Menu_item	fm_cut_like_dnd(Menu_item, Menu_generate);
 	extern Menu_item	fm_copy_like_dnd(Menu_item, Menu_generate);
 	extern Menu_item	paste_like_dnd_from_menu(Menu_item, Menu_generate);
-	extern Menu_item	undelete(Menu_item, Menu_generate);
+	extern Menu_item	fm_undelete(Menu_item, Menu_generate);
 	extern Menu_item	fm_delete_object(Menu_item, Menu_generate);
 	extern Menu_item	fm_props(Menu_item, Menu_generate);
 	Xv_opaque	obj;
@@ -1148,7 +1148,7 @@ filemgr_waste_edit_menu_create(caddr_t ip, Xv_opaque owner)
             (Attr_attribute)(MENU_STRING),
             (Attr_attribute)(dgettext("SUNW_DESKSET_FM_LABEL", "Undelete")),
             (Attr_attribute)(MENU_GEN_PROC),
-            (Attr_attribute)(undelete),
+            (Attr_attribute)(fm_undelete),
             (Attr_attribute)(NULL),
             (Attr_attribute)(MENU_ITEM),
             (Attr_attribute)(XV_KEY_DATA),

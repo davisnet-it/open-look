@@ -4179,7 +4179,7 @@ enum media_type mtype ;
     }
 #ifdef SVR4
   if (mtype == FM_FLOPPY || mtype == FM_DOS)
-    if ((fp = fopen(MNTTAB, "r")) != NULL)
+    if ((fp = fm_openmnttab()) != NULL)
       {
         mp = (struct mnttab *) malloc(sizeof(struct mnttab)) ;
         while (fm_getmntent(fp, mp) != -1)
@@ -4361,7 +4361,7 @@ Event *event ;
 
 
 Menu_item
-undelete(item, op)   /* Undelete selected files in the wastebasket. */
+fm_undelete(item, op)   /* Undelete selected files in the wastebasket. */
 Menu_item item ;
 Menu_generate op ;
 {

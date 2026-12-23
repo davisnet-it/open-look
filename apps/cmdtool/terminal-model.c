@@ -75,8 +75,31 @@ property(VTermProp prop, VTermValue *value, void *user)
     if (prop == VTERM_PROP_REVERSE) m->reverse = value->boolean;
     if (prop == VTERM_PROP_MOUSE)
         m->mouse = value->number;
+#if VTERM_VERSION_MAJOR > 0 || VTERM_VERSION_MINOR >= 3
+    if (prop == VTERM_PROP_TITLE) {
+        VTermStringFragment fragment = value->string;
+
+        if (fragment.initial)
+            m->title[0] = '\0';
+
+        size_t used = strnlen(m->title, sizeof(m->title) - 1);
+        size_t available = sizeof(m->title) - used - 1;
+        size_t count = fragment.len;
+
+        if (count > available)
+            count = available;
+
+        if (fragment.str && count > 0)
+            memcpy(m->title + used, fragment.str, count);
+        else
+            count = 0;
+
+        m->title[used + count] = '\0';
+    }
+#else
     if (prop == VTERM_PROP_TITLE && value->string)
         snprintf(m->title, sizeof(m->title), "%s", value->string);
+#endif
     m->dirty = 1;
     return 1;
 }

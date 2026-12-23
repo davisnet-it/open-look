@@ -36,7 +36,9 @@ static char sccsid[]="@(#)file.c	1.183 04/16/97 Copyright 1987-1992 Sun Microsys
 #include <unistd.h>
 #include <pwd.h>
 #include <grp.h>
+#ifndef __FreeBSD__
 #include <utmp.h>
+#endif
 #include <sys/mman.h>
 /* Linux portability definitions are in linux_port.h. */
 #include <sys/stat.h>
@@ -56,7 +58,9 @@ static char sccsid[]="@(#)file.c	1.183 04/16/97 Copyright 1987-1992 Sun Microsys
 #include <pixrect/rasterfile.h>
 #else
 #include <a.out.h>
+#ifndef __FreeBSD__
 #include <mntent.h>
+#endif
 #include <rasterfile.h>
 #endif /*SVR4*/
 
@@ -584,7 +588,7 @@ if (path[0] != '/' && !from_run_child) { /* this means no file system on disk */
 	 	     (mtype == FM_FLOPPY && is_window_showing_with_path(mpath))) {
 			/* if we just reformatted from pcfs to ufs or vice-versa */
 			if (mtype == FM_FLOPPY) {
-			  if ((mfp = fopen(MNTTAB, "r")) == NULL) {
+			  if ((mfp = fm_openmnttab()) == NULL) {
 		      		set_timer(Fm->interval) ;
 				return 0;
 			  }
@@ -597,6 +601,7 @@ if (path[0] != '/' && !from_run_child) { /* this means no file system on disk */
 						break;
 				if (wno == Fm->maxwin) {
 		      			set_timer(Fm->interval) ;
+					fclose(mfp);
 					return 0;
 				}
 		      		Fm->mtime[wno] = 0;
@@ -625,6 +630,7 @@ if (path[0] != '/' && !from_run_child) { /* this means no file system on disk */
 			    }
 		      }
 		      set_timer(Fm->interval) ;
+		      fclose(mfp);
 		      return 1;
 		}
 	       /** check for an unformatted floppy ******/
@@ -633,7 +639,7 @@ if (path[0] != '/' && !from_run_child) { /* this means no file system on disk */
 
                         short is_mounted = FALSE;
 
-                        if ((mfp = fopen(MNTTAB, "r")) == NULL) {
+                        if ((mfp = fm_openmnttab()) == NULL) {
 		      		set_timer(Fm->interval) ;
 				return 0;
 			}
@@ -1811,7 +1817,9 @@ fio_get_group(gid)        /* Return group name from group id */
 int gid ;
 {
   register struct group *gr ;
+#ifndef __FreeBSD__
   struct utmp utmp ;
+#endif
   static int last_gid = FM_EMPTY ;      /* Last gid rec'd. */
   static char last_name[NMAX+1] ;       /* Last computed name. */
 
@@ -1832,7 +1840,9 @@ fio_get_name(uid)        /* Return user name from user id */
 int uid ;
 {
   register struct passwd *pw ;
+#ifndef __FreeBSD__
   struct utmp utmp ;
+#endif
   static int last_uid = FM_EMPTY ;    /* Last uid rec'd. */
   static char last_name[NMAX+1] ;     /* Last computed name. */
 
@@ -1954,7 +1964,7 @@ char *file ;
 
 #ifdef SVR4
 
-  if ((mntp = fopen(MNTTAB, "r")) == 0) return(NULL) ;
+  if ((mntp = fm_openmnttab()) == 0) return(NULL) ;
 
   while ((fm_getmntent(mntp, &mnt)) == 0)
     {

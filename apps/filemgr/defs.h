@@ -1,3 +1,4 @@
+#include <limits.h>
 
 /*  @(#)defs.h	1.120 01/11/95
  *
@@ -859,7 +860,7 @@ enum state_type {
 #define  EBADCOLOR        EGET("Bad color: %s\n")
 #define  ENOMEMORY        EGET("Out of memory\n")
 #define  BAD_ICON_XID     -1
-#define  BAD_COLOR_INDEX  MAXLONG
+#define  BAD_COLOR_INDEX  LONG_MAX
 
 #define  CMDLINE_KEY        100      /* Keys for XV_KEY_DATA for menu items. */
 #define  ALIAS_KEY          200
@@ -912,7 +913,11 @@ enum state_type {
 #define  MAXTICONS            4    /* Maximum number of tree folder icons. */
 
 /* Definitions used by info.c */
+#ifdef __FreeBSD__
+#define  NMAX                 (MAXLOGNAME - 1)
+#else
 #define  NMAX                 (sizeof(utmp.ut_name))
+#endif
 #define  MINUID               -2   /* For NFS. */
 #define  MAXGID               300
 

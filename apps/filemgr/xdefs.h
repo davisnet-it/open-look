@@ -377,7 +377,7 @@ Menu_item paste_like_dnd_from_menu P((Menu_item, Menu_generate)) ;
 Menu_item pp_tp_open_dir        P((Menu_item, Menu_generate)) ;
 Menu_item really_quit           P((Menu_item, Menu_generate)) ;
 Menu_item rename_make           P((Menu_item, Menu_generate)) ;
-Menu_item undelete              P((Menu_item, Menu_generate)) ;
+Menu_item fm_undelete              P((Menu_item, Menu_generate)) ;
 Menu_item up                    P((Menu_item, Menu_generate)) ;
 Menu_item vm_icon_name          P((Menu_item, Menu_generate)) ;
 Menu_item vm_icon_type          P((Menu_item, Menu_generate)) ;

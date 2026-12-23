@@ -1,3 +1,4 @@
+#include <stdint.h>
 /*
  * This file is a product of Sun Microsystems, Inc. and is provided for
  * unrestricted use provided that this legend is included on all tape
@@ -678,11 +679,8 @@ group_anchor(group_public)
 	new_y = anchor_y + (group_private->group_rect.r_top - ref_y) +
 		group_private->voffset;
 
-#ifdef linux
-	group_set_xy((Group_public *)&group_public, new_x, new_y);
-#else
-	group_set_xy(group_public, new_x, new_y);
-#endif
+	group_set_xy((Group_public *)(uintptr_t)group_public,
+	             new_x, new_y);
 }
 
 /*

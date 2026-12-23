@@ -7,7 +7,7 @@ static 	char sccsid[] = "@(#)ds_colors.c	3.2 01/21/93 Copyright 1990 Sun Microsy
  */
 
 #include <ctype.h>
-#include <values.h>      /* MAXLONG */
+#include <limits.h>      /* LONG_MAX */
 
 #include <xview/xview.h>
 #include <xview/defaults.h>

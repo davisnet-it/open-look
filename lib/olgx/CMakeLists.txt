@@ -84,3 +84,11 @@ install(TARGETS olgx_static ARCHIVE DESTINATION lib
 
 set_source_files_properties(ol_utf8.c ol_button_align.c PROPERTIES
     COMPILE_OPTIONS "-Wall;-Wextra;-Werror")
+
+# Preserve compatibility with legacy OLGX declarations on FreeBSD/Clang.
+if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD" AND
+   CMAKE_C_COMPILER_ID MATCHES "Clang")
+    set_property(SOURCE ol_utf8.c ol_button_align.c
+        APPEND PROPERTY COMPILE_OPTIONS
+        -Wno-error=deprecated-non-prototype)
+endif()

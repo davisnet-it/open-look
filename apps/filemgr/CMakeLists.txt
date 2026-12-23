@@ -16,3 +16,10 @@ target_compile_options(filemgr PRIVATE
 )
 find_package(X11 REQUIRED COMPONENTS Xpm)
 target_link_libraries(filemgr PRIVATE app_icons m)
+
+# FreeBSD provides gettext through an external libintl library.
+if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
+    find_package(Intl REQUIRED)
+    target_include_directories(filemgr PRIVATE ${Intl_INCLUDE_DIRS})
+    target_link_libraries(filemgr PRIVATE ${Intl_LIBRARIES})
+endif()

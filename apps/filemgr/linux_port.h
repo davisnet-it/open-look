@@ -14,7 +14,13 @@
 #include <unistd.h>
 #include <sys/ioctl.h>
 #include <sys/statvfs.h>
+#ifdef __FreeBSD__
+#include <sys/param.h>
+#include <sys/ucred.h>
+#include <sys/mount.h>
+#else
 #include <mntent.h>
+#endif
 #include <xview/xview.h>
 #include <xview/font.h>
 #include <dirent.h>
@@ -33,6 +39,7 @@ struct mnttab {
     char *mnt_special, *mnt_mountp, *mnt_fstype, *mnt_mntopts, *mnt_time;
 };
 /* Fill a Solaris-style entry from the Linux mount table; -1 means EOF. */
+FILE *fm_openmnttab(void);
 int fm_getmntent(FILE *stream, struct mnttab *entry);
 /* Solaris volume management is unavailable; ordinary directories still work. */
 int volmgt_running(void);

@@ -24,7 +24,7 @@ static char sccsid[]="@(#)main.c	1.214 07/02/97 Copyright (c) 1987-1992 Sun Micr
 #include "app-icon.h"
 #include <stdio.h>
 #include <ctype.h>
-#include <values.h>
+#include <limits.h>
 #include <string.h>
 #include <errno.h>
 #include <stdlib.h>
@@ -56,7 +56,9 @@ static char sccsid[]="@(#)main.c	1.214 07/02/97 Copyright (c) 1987-1992 Sun Micr
 /* Linux portability definitions are in linux_port.h. */
 #include <rpcsvc/rquota.h>
 #else
+#ifndef __FreeBSD__
 #include <mntent.h>
+#endif
 #include <sys/vfs.h>
 #include <sun/dkio.h>
 #include <a.out.h>
@@ -65,7 +67,6 @@ static char sccsid[]="@(#)main.c	1.214 07/02/97 Copyright (c) 1987-1992 Sun Micr
 #include <rpc/rpc.h>
 #include <rpc/pmap_clnt.h>
 #include <sys/socket.h>
-#include <nfs/nfs.h>
 #include <rpcsvc/mount.h>
 
 #include <xview/notice.h>

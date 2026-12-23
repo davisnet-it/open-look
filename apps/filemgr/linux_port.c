@@ -2,6 +2,96 @@
 #include "linux_port.h"
 #include "support/ce.h"
 #include <errno.h>
+#ifdef __FreeBSD__
+
+struct fm_mount_snapshot {
+    size_t size;
+    size_t offset;
+    unsigned char data[];
+};
+
+static int fm_mount_read(void *cookie, char *buffer, int length)
+{
+    struct fm_mount_snapshot *snapshot = cookie;
+    size_t count = snapshot->size - snapshot->offset;
+
+    if (length <= 0)
+        return 0;
+
+    if (count > (size_t)length)
+        count = (size_t)length;
+
+    memcpy(buffer, snapshot->data + snapshot->offset, count);
+    snapshot->offset += count;
+
+    return (int)count;
+}
+
+static int fm_mount_close(void *cookie)
+{
+    free(cookie);
+    return 0;
+}
+
+FILE *fm_openmnttab(void)
+{
+    struct statfs *mounts;
+    struct fm_mount_snapshot *snapshot;
+    FILE *stream;
+    int count = getmntinfo(&mounts, MNT_NOWAIT);
+    size_t size;
+
+    if (count <= 0)
+        return NULL;
+
+    if ((size_t)count > (SIZE_MAX - sizeof(*snapshot)) /
+                         sizeof(*mounts)) {
+        errno = EOVERFLOW;
+        return NULL;
+    }
+
+    size = (size_t)count * sizeof(*mounts);
+    snapshot = malloc(sizeof(*snapshot) + size);
+
+    if (!snapshot)
+        return NULL;
+
+    snapshot->size = size;
+    snapshot->offset = 0;
+    memcpy(snapshot->data, mounts, size);
+
+    stream = funopen(snapshot, fm_mount_read, NULL,
+                     NULL, fm_mount_close);
+
+    if (!stream)
+        free(snapshot);
+
+    return stream;
+}
+
+int fm_getmntent(FILE *stream, struct mnttab *entry)
+{
+    static struct statfs mnt;
+
+    if (fread(&mnt, sizeof(mnt), 1, stream) != 1)
+        return -1;
+
+    entry->mnt_special = mnt.f_mntfromname;
+    entry->mnt_mountp = mnt.f_mntonname;
+    entry->mnt_fstype = mnt.f_fstypename;
+    entry->mnt_mntopts = (mnt.f_flags & MNT_RDONLY) ? "ro" : "rw";
+    entry->mnt_time = "0";
+
+    return 0;
+}
+
+#else
+
+FILE *fm_openmnttab(void)
+{
+    return fopen(MNTTAB, "r");
+}
+
 int fm_getmntent(FILE *stream, struct mnttab *entry)
 {
     struct mntent *mnt = getmntent(stream);
@@ -13,6 +103,8 @@ int fm_getmntent(FILE *stream, struct mnttab *entry)
     entry->mnt_time = "0";
     return 0;
 }
+
+#endif
 int volmgt_running(void) { return 0; }
 int volmgt_check(char *path) { (void)path; errno = ENOSYS; return 0; }
 /* File Manager's original -C mode handles absent Classing Engine services. */
@@ -42,7 +134,12 @@ int fm_snprintf(char *buffer, size_t size, const char *format, ...)
 }
 char *fm_hasmntopt(struct mnttab *entry, const char *option)
 {
+#ifdef __FreeBSD__
+    return strcmp(entry->mnt_mntopts, option) == 0
+        ? entry->mnt_mntopts : NULL;
+#else
     struct mntent mnt = {0};
     mnt.mnt_opts = entry->mnt_mntopts;
     return hasmntopt(&mnt, option);
+#endif
 }

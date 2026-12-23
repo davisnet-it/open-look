@@ -7,6 +7,9 @@
 #include <langinfo.h>
 #include <limits.h>
 #include <locale.h>
+#ifdef __FreeBSD__
+#include <xlocale.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -332,9 +335,16 @@ regional_preview(const Regional_settings *settings, char *text, size_t size)
             snprintf(number, sizeof(number), "1234%s56",
                      nl_langinfo_l(RADIXCHAR, locale));
         } else {
+#ifdef __FreeBSD__
+            struct lconv *monetary = localeconv_l(locale);
+            snprintf(currency, sizeof(currency), "%s1234%s56",
+                     monetary->int_curr_symbol,
+                     monetary->mon_decimal_point);
+#else
             snprintf(currency, sizeof(currency), "%s1234%s56",
                      nl_langinfo_l(INT_CURR_SYMBOL, locale),
                      nl_langinfo_l(MON_DECIMAL_POINT, locale));
+#endif
         }
         freelocale(locale);
     }

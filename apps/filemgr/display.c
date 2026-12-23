@@ -1113,7 +1113,7 @@ int devno, pos_given, info[MAXINFO] ;
       if (Fm->frawpath[devno] == NULL)
         read_str((char **) &Fm->frawpath[devno], (char *) rawpath) ;
 #ifdef SVR4
-      if ((fp = fopen(MNTTAB, "r")) != NULL)
+      if ((fp = fm_openmnttab()) != NULL)
         {
           mp = (struct mnttab *) malloc(sizeof(struct mnttab)) ;
           while (fm_getmntent(fp, mp) != -1)

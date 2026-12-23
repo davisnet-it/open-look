@@ -39,7 +39,13 @@ RESPONSIBILITY FOR ANY PROBLEMS OR DAMAGES CAUSED BY USE OF `disktool'.
 #include <time.h>
 #include <malloc.h>
 #include <sys/types.h>
+#ifdef __FreeBSD__
+#include <sys/param.h>
+#include <sys/ucred.h>
+#include <sys/mount.h>
+#else
 #include <sys/vfs.h>
+#endif
 #include <xview/xview.h>
 #include <xview/frame.h>
 #include <xview/panel.h>

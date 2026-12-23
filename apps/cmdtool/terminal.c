@@ -8,7 +8,11 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <locale.h>
+#ifdef __FreeBSD__
+#include <libutil.h>
+#else
 #include <pty.h>
+#endif
 #include <signal.h>
 #include <stdio.h>
 #include <string.h>
