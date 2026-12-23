@@ -226,8 +226,8 @@ panel_seln_function(panel, buffer)
     char           *selection_string;
     int             selection_length;
     char            save_char;
-    register u_char *cp;
-    u_char         *char_buf;
+    register unsigned char *cp;
+    unsigned char         *char_buf;
     Event           event;
 
     if (!panel->kbd_focus_item)
@@ -249,15 +249,15 @@ panel_seln_function(panel, buffer)
 	    selection_string = "";
 	    selection_length = 0;
 	} else
-	    panel_get_text_selection(selection->ip, &(u_char *)selection_string,
+	    panel_get_text_selection(selection->ip, &(unsigned char *)selection_string,
 				     &selection_length, selection->rank);
 	if (selection_string) {
 	    save_char = *(selection_string + selection_length);
 	    *(selection_string + selection_length) = 0;
-	    panel->shelf = (char *) panel_strsave((u_char *)selection_string);
+	    panel->shelf = (char *) panel_strsave((unsigned char *)selection_string);
 	    *(selection_string + selection_length) = save_char;
 	} else
-	    panel->shelf = (char *) panel_strsave((u_char *)"");
+	    panel->shelf = (char *) panel_strsave((unsigned char *)"");
 	panel_seln_acquire(panel, (Item_info *) 0,
 			   SELN_SHELF, TRUE);
 	break;
@@ -279,16 +279,16 @@ panel_seln_function(panel, buffer)
 		selection_length = 0;
 	    } else
 		panel_get_text_selection(selection->ip,
-					 &(u_char *)selection_string,
+					 &(unsigned char *)selection_string,
 					 &selection_length, selection->rank);
 	    if (selection_string) {
 		save_char = *(selection_string + selection_length);
 		*(selection_string + selection_length) = 0;
 		panel->shelf =
-		    (char *) panel_strsave((u_char *)selection_string);
+		    (char *) panel_strsave((unsigned char *)selection_string);
 		*(selection_string + selection_length) = save_char;
 	    } else
-		panel->shelf = (char *) panel_strsave((u_char *)"");
+		panel->shelf = (char *) panel_strsave((unsigned char *)"");
 	    panel_seln_acquire(panel, (Item_info *) 0,
 			       SELN_SHELF, TRUE);
 
@@ -306,7 +306,7 @@ panel_seln_function(panel, buffer)
 		event_set_action(&event, ACTION_PASTE);
 		panel_handle_event(ITEM_PUBLIC(panel->kbd_focus_item),
 				   &event);
-		char_buf = cp = (u_char *) malloc(strlen(panel->shelf) + 1);
+		char_buf = cp = (unsigned char *) malloc(strlen(panel->shelf) + 1);
 		strcpy(cp, panel->shelf);
 		while (*cp) {
 		    event_set_id(&event, (short) *cp++);
@@ -352,7 +352,7 @@ panel_seln_request(attr, context, max_length)
 	{
 	    if (!selection->is_null)
 		panel_get_text_selection(selection->ip,
-		     &(u_char *)selection_string, &selection_length,
+		     &(unsigned char *)selection_string, &selection_length,
 		     selection->rank);
 	}
 	break;
@@ -435,7 +435,7 @@ panel_seln_get(panel, holder, rank)
 {
     Seln_request   *buffer;
     register Attr_avlist avlist;
-    register u_char *cp;
+    register unsigned char *cp;
     Event           event;
     int             num_chars;
     Panel_selection *selection = panel_seln(panel, rank);
@@ -473,7 +473,7 @@ panel_seln_get(panel, holder, rank)
     if ((Seln_attribute) * avlist++ != SELN_REQ_CONTENTS_ASCII)
 	return;
 
-    cp = (u_char *) avlist;
+    cp = (unsigned char *) avlist;
 
     /*
      * make sure the string is null terminated in the last byte of the

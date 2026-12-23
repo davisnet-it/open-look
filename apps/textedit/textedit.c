@@ -21,7 +21,7 @@ static char sccsid[] = "@(#)textedit.c 15.50 90/05/22";
  */
 
 #include <sys/param.h> /* MAXPATHLEN (include types.h if removed) */
-#include <sys/dir.h>   /* MAXNAMLEN */
+#include <dirent.h>   /* MAXNAMLEN */
 #include <sys/stat.h>
 
 #include <fcntl.h>

@@ -16,7 +16,11 @@
 #ifdef SVR4
 int xv_fcntl(int fd, int cmd, int arg);
 #else
+#ifdef __FreeBSD__
+int fcntl(int fd, int cmd, ...);
+#else
 int fcntl(int fd, int cmd, int arg);
+#endif
 #endif /* SVR4 */
 #endif
 

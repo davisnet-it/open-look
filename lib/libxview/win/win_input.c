@@ -623,7 +623,7 @@ xevent_to_event(display, xevent, event, pwindow)
     			 chording_timeout,
     			 quote_next_key = FALSE,
     			 suspend_mouseless = FALSE;
-    static u_char  	*ascii_sem_map,
+    static unsigned char  	*ascii_sem_map,
      			*key_sem_map,
                         /* ACC_XVIEW */
 			*acc_map;
@@ -705,8 +705,8 @@ xevent_to_event(display, xevent, event, pwindow)
     	if (last_server_public != server_public) {
 	   last_server_public = server_public;
 	   key_map = (unsigned int *) xv_get(server_public, SERVER_XV_MAP);
-	   key_sem_map = (u_char *) xv_get(server_public, SERVER_SEMANTIC_MAP);
-	   ascii_sem_map = (u_char *) xv_get(server_public, SERVER_ASCII_MAP);
+	   key_sem_map = (unsigned char *) xv_get(server_public, SERVER_SEMANTIC_MAP);
+	   ascii_sem_map = (unsigned char *) xv_get(server_public, SERVER_ASCII_MAP);
 
 	   /* Cache the modifier masks. */
 	   alt_modmask = (int) xv_get(server_public, SERVER_ALT_MOD_MASK);
@@ -1057,7 +1057,7 @@ DoLookup:
 	     * Check if this event is a global/menu accelerator
 	     * This overrides window accelerators as well as semantic actions
 	     */
-	    acc_map = (u_char *) xv_get(server_public, SERVER_ACCELERATOR_MAP);
+	    acc_map = (unsigned char *) xv_get(server_public, SERVER_ACCELERATOR_MAP);
 	    if (acc_map && acc_map[(acc_ksym & 0xFF) + acc_modifiers])  {
 		XEvent		*xevent = event_xevent(event);
                 XKeyEvent	*ek = (XKeyEvent *) xevent;

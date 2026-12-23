@@ -756,7 +756,7 @@ factory_choice(panel_item, event)
 	} else
 	    unlink(saved_defaults);
 
-	apply_props_proc(NULL, NULL);
+	apply_props_proc((Panel_item)0, NULL);
 
 	defaults_store_db(saved_defaults);
 
@@ -767,7 +767,7 @@ factory_choice(panel_item, event)
 	defaults_load_db(saved_defaults);
 	showing_factory = FALSE;
     }
-    set_props_values(NULL, NULL);
+    set_props_values((Panel_item)0, NULL);
 }
 
 
@@ -926,7 +926,7 @@ main(argc, argv)
 
     current_panel = panel_group[0];
 
-    set_props_values(NULL, NULL);
+    set_props_values((Panel_item)0, NULL);
 
     add_buttons();
 

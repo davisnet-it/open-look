@@ -19,7 +19,7 @@
 /* Don't include notify.h - it is not actually used by very many modules, and
  * generates too many symbols in the libraries.
  */
-
+#include <sys/types.h>
 #include <xview/attr.h>
 #include <xview/notify.h>
 

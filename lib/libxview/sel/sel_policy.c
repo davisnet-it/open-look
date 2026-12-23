@@ -177,7 +177,7 @@ seln_non_null_primary(holder)
     Seln_holder    *holder;
 {
     Seln_request    buffer;
-    u_int          *bufp = (u_int *) buffer.data;
+    unsigned int          *bufp = (unsigned int *) buffer.data;
 
 #ifdef OW_I18N
 /*
@@ -187,7 +187,7 @@ seln_non_null_primary(holder)
  */
     seln_init_request(&buffer, holder, SELN_REQ_CHARSIZE, 0, 0);
     if (seln_request(holder, &buffer) == SELN_SUCCESS) {
-        if (*bufp++ != (u_int) SELN_REQ_CHARSIZE || *bufp == 0)
+        if (*bufp++ != (unsigned int) SELN_REQ_CHARSIZE || *bufp == 0)
             return FALSE;
         else
             return TRUE;
@@ -195,7 +195,7 @@ seln_non_null_primary(holder)
 #endif /* OW_I18N */
     seln_init_request(&buffer, holder, SELN_REQ_BYTESIZE, 0, 0);
     if (seln_request(holder, &buffer) != SELN_SUCCESS ||
-	*bufp++ != (u_int) SELN_REQ_BYTESIZE ||
+	*bufp++ != (unsigned int) SELN_REQ_BYTESIZE ||
 	*bufp == 0)
 	return FALSE;
     else

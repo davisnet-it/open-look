@@ -7,6 +7,11 @@
  * Adapted to the CMake build system by Tomaz Stih
  *
  */
+#ifdef __FreeBSD__
+#include <unistd.h>
+#endif
+
+#include <unistd.h>
 #include <xview_private/txt_store_.h>
 #include <xview_private/gettext_.h>
 #include <xview_private/txt_file_.h>
@@ -26,7 +31,6 @@
 #include <xview/win_screen.h>
 
 #if defined(SVR4) || defined(__linux__)
-#include <unistd.h>
 #include <string.h>
 #endif /* SVR4 */
  

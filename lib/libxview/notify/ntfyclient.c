@@ -39,10 +39,10 @@ static void **ndet_root = &ndet_rootv;
 static int ndet_compar( key1, key2 )
    const void *key1, *key2;
 {
-   u_int key1a, key2a, tmp, tmp1;
+   unsigned int key1a, key2a, tmp, tmp1;
 
-   key1a = (u_int)(((NTFY_CLIENT*)key1)->nclient);
-   key2a = (u_int)(((NTFY_CLIENT*)key2)->nclient);
+   key1a = (unsigned int)(((NTFY_CLIENT*)key1)->nclient);
+   key2a = (unsigned int)(((NTFY_CLIENT*)key2)->nclient);
    tmp = key1a >> 16;
    tmp1 = key1a << 21;
    key1a = tmp1 | ((key1a << 5) & 0x001f0000) | tmp;

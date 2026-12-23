@@ -7,6 +7,10 @@
  * Adapted to the CMake build system by Tomaz Stih
  *
  */
+#ifdef __FreeBSD__
+#include <unistd.h>
+#endif
+
 #include <xview_private/txt_incl_.h>
 #include <xview_private/gettext_.h>
 #include <xview_private/txt_file_.h>
@@ -116,7 +120,7 @@ do_include_proc(folio, ie)
 #if defined(SVR4) || defined(__linux__)
     dir = getcwd(curr_dir, MAX_STR_LENGTH);
 #else
-    dir = getwd(curr_dir);
+    dir = getcwd(curr_dir, sizeof(curr_dir));
 #endif /* SVR4 */
 #endif /* OW_I18N */
 
@@ -273,7 +277,7 @@ create_include_items(panel, view)
 #if defined(SVR4) || defined(__linux__)
   dir = getcwd(current_dir_include_string, MAX_STR_LENGTH);
 #else
-  dir = getwd(current_dir_include_string);
+  dir = getcwd(current_dir_include_string, sizeof(current_dir_include_string));
 #endif /* SVR4 */
     include_panel_items[(int) DIR_STRING_ITEM] =
 	panel_create_item(panel, PANEL_TEXT,
@@ -392,7 +396,7 @@ include_cmd_proc(fc,path,file,client_data)
 #if defined(SVR4) || defined(__linux__)
     dir = getcwd(curr_dir, MAX_STR_LENGTH);
 #else
-    dir = getwd(curr_dir);
+    dir = getcwd(curr_dir, sizeof(curr_dir));
 #endif /* SVR4 */
 #endif /* OW_I18N */
 

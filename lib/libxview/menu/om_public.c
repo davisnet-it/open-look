@@ -16,7 +16,9 @@
 #include <xview_private/xv_.h>
 #include <xview/win_input.h>	/* includes types & time */
 #ifndef FILE
+#ifndef __FreeBSD__
 #undef NULL
+#endif
 #include <stdio.h>
 #endif				/* FILE */
 #include <fcntl.h>

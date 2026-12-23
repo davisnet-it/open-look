@@ -22,7 +22,6 @@
 #include <xview_private/win_keymap.h>
 
 
-extern int      errno;
 
 #define CARET_WIDTH 7
 

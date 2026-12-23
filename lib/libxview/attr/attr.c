@@ -7,6 +7,7 @@
  * Adapted to the CMake build system by Tomaz Stih
  *
  */
+#include <stdarg.h>
 #include <xview_private/attr_.h>
 #include <xview_private/gettext_.h>
 #include <xview_private/help_file_.h>
@@ -89,18 +90,22 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
 
    recursion_count++;
 
-   /* These two variables are used instead of the paramters so that the
-      position in the lists is maintained after a recursive call. 
-   */
+   /*
+    * Keep one working va_list and output pointer for the complete
+    * recursive traversal.  Re-copying the static va_list during a
+    * recursive call is not safe on modern amd64 ABIs.
+    *
+    * When the caller supplied an avlist, write into that list rather
+    * than silently using avlist_tmp.
+    */
+   if (recursion_count == 1) {
 #if (__GLIBC__ > 2) || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 1)
-   __va_copy(valist, valist1);
+      __va_copy(valist, valist1);
 #else
-   valist = valist1;
-#endif   
-   avlist = avlist1;
-
-   if( !avlist )
-      avlist = avlist_tmp;
+      va_copy(valist, valist1);
+#endif
+      avlist = avlist1 ? avlist1 : avlist_tmp;
+   }
 
    if( attr1 )
       attr = attr1;
@@ -385,6 +390,8 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
    {
       arg_count = 0;
       arg_count_max = ATTR_STANDARD_SIZE;
+      avlist = NULL;
+      va_end(valist);
    }
 
    return( avlist1 );

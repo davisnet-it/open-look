@@ -1464,7 +1464,7 @@ extend_item_list(m)
     m->max_nitems = m->max_nitems + MENU_FILLER;
     m->item_list = (Xv_menu_item_info **) xv_realloc(
 						  (char *) m->item_list,
-		       (u_int) (m->max_nitems * sizeof(Xv_menu_item_info)));
+		       (unsigned int) (m->max_nitems * sizeof(Xv_menu_item_info)));
     if (!m->item_list) {
 	xv_error((Xv_opaque)m,
 		 ERROR_LAYER, ERROR_SYSTEM,

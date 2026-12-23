@@ -54,17 +54,17 @@ struct	cg2memfb {
 		short sword[CG2_SQUARE][CG2_SQUARE/(8*sizeof(short))];
 	} memplane[8];
 	union byteplane {			/* pixel mode memory */
-		u_char pixel[CG2_HEIGHT][CG2_WIDTH];
-		u_char spixel[CG2_SQUARE][CG2_SQUARE];
+		unsigned char pixel[CG2_HEIGHT][CG2_WIDTH];
+		unsigned char spixel[CG2_SQUARE][CG2_SQUARE];
 	} pixplane;
 };
 
 /* control/status register */
 struct cg2statusreg {
-	u_int unused : 2;	/* reserved for future use */
-	u_int fastread : 1;	/* has fast read feature */
-	u_int id : 1;		/* has ID, extended status registers */
-	u_int resolution : 4;	/* screen resolution */
+	unsigned int unused : 2;	/* reserved for future use */
+	unsigned int fastread : 1;	/* has fast read feature */
+	unsigned int id : 1;		/* has ID, extended status registers */
+	unsigned int resolution : 4;	/* screen resolution */
 #define	CG2_SCR_1152X900	0
 #define	CG2_SCR_1024X1024	1
 #define	CG2_SCR_1600X1280	2
@@ -81,27 +81,27 @@ struct cg2statusreg {
 
 /* extended status register */
 struct cg2_status2 {
-	u_int gpintreq : 1;	/* GP interrupt request */
-	u_int gpintdis : 1;	/* GP interrupt disable */
-	u_int unused : 13;	/* reserved for future use */
-	u_int gpbus : 1;	/* GP bus enabled (read only) */
+	unsigned int gpintreq : 1;	/* GP interrupt request */
+	unsigned int gpintdis : 1;	/* GP interrupt disable */
+	unsigned int unused : 13;	/* reserved for future use */
+	unsigned int gpbus : 1;	/* GP bus enabled (read only) */
 };
 
 /* double buffering control register */
 struct dblbufreg {
-	u_int display_b : 1;	/* Display memory set B or A. */
+	unsigned int display_b : 1;	/* Display memory set B or A. */
 			/* Synchronized to start of vertical retrace. */
-	u_int read_b : 1;	/* Read memory set B or A. */
-	u_int nowrite_b : 1;	/* Do not update memory set B on writes. */
-	u_int nowrite_a : 1;	/* Do not update memory set A on writes. */
-	u_int read_ecmap : 1;/* ECL to TTL cmap transfer direction. */
+	unsigned int read_b : 1;	/* Read memory set B or A. */
+	unsigned int nowrite_b : 1;	/* Do not update memory set B on writes. */
+	unsigned int nowrite_a : 1;	/* Do not update memory set A on writes. */
+	unsigned int read_ecmap : 1;/* ECL to TTL cmap transfer direction. */
 			/* Synchronized to start of Vertical retrace. */
-	u_int fast_read : 1; /* Return invalid data but fast Dtack on read */
-	u_int wait : 1;	/* Write a '1' to set.  Bit will remain */
+	unsigned int fast_read : 1; /* Return invalid data but fast Dtack on read */
+	unsigned int wait : 1;	/* Write a '1' to set.  Bit will remain */
 			/* high until a full vertical retrace period has */
 			/* elapsed.  The bit clears itself. */
-	u_int update_ecmap : 1;
-	u_int reserved : 8;
+	unsigned int update_ecmap : 1;
+	unsigned int reserved : 8;
 };
 
 /* zoom/pan registers; Sun-2 color board only */
@@ -190,21 +190,21 @@ struct cg2fb {
 		char pad[32];
 	} intrptvec;
 	union {				/* board ID */
-		u_short reg;
+		unsigned short reg;
 		char pad[16];
 	} id;
 	union {				/* extended status */
 		struct cg2_status2 reg;
-		u_short word;
+		unsigned short word;
 		char pad[16];
 	} status2;
 	union {				/* auxiliary ropmode register */
-		u_short reg;
+		unsigned short reg;
 		char pad[4032];
 	} ropmode;
-	u_short redmap[256];			/* shadow color maps */
-	u_short greenmap[256];
-	u_short bluemap[256];
+	unsigned short redmap[256];			/* shadow color maps */
+	unsigned short greenmap[256];
+	unsigned short bluemap[256];
 };
 
 /*

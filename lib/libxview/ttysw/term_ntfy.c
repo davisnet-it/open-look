@@ -7,6 +7,7 @@
  * Adapted to the CMake build system by Tomaz Stih
  *
  */
+#include <unistd.h>
 #include <xview_private/term_ntfy_.h>
 #include <xview_private/attr_.h>
 #include <xview_private/gettext_.h>
@@ -27,7 +28,6 @@
 #include <ctype.h>
 #include <string.h>
 #if defined(SVR4) || defined(__linux__)
-#include <unistd.h>
 #endif
 
 #include <pixrect/pixrect.h>
@@ -170,7 +170,7 @@ ttysw_text_event(textsw, event, arg, type)
      * again, this is the place to start looking.
      */
     if (ttysw->pending_remote != ttysw->remote) {
-#if !defined(__linux__) || defined(TIOCREMOTE)
+#if defined(TIOCREMOTE)
 	if (ioctl(ttysw->ttysw_pty, TIOCREMOTE, &ttysw->pending_remote) < 0)
 	    perror("ioctl: TIOCREMOTE");
 	else

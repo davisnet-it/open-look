@@ -28,7 +28,7 @@ pkg_private NTFY_ENUM ndet_fd_send(NTFY_CLIENT *client, register NTFY_CONDITION 
 void notify_set_signal_check(struct timeval tv);
 struct timeval notify_get_signal_check(void);
 int notify_get_signal_code(void);
-#if !defined(SVR4) && !defined(__linux__)
+#if !defined(SVR4) && !defined(__linux__) && !defined(__FreeBSD__)
 struct sigcontext *
 #else
 ucontext_t *

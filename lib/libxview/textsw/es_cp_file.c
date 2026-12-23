@@ -19,7 +19,11 @@
 #include <dirent.h>
 #include <netdb.h>
 #else /* SVR4 */
+#ifdef __FreeBSD__
+#include <dirent.h>
+#else
 #include <sys/dir.h>
+#endif
 #include <sys/file.h>
 #endif /* SVR4 */
 #endif /* OW_I18N */

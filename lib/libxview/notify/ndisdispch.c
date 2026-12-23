@@ -46,7 +46,7 @@ static NTFY_ENUM ndis_setup_sched_clients(NTFY_CLIENT *client, NTFY_CONDITION *c
 static Notify_error notify_fd(Notify_client nclient, int fd, NTFY_TYPE type);
 static Notify_error ndis_send_func(Notify_client nclient, NTFY_TYPE type, NTFY_DATA data, int use_data, Notify_func *func_ptr, NTFY_DATA *data_ptr, Notify_release *release_func_ptr);
 
-pkg_private_data u_int ndis_flags = 0;
+pkg_private_data unsigned int ndis_flags = 0;
 pkg_private_data NTFY_CLIENT *ndis_clients = 0;
 pkg_private_data NTFY_CLIENT *ndis_client_latest = 0;
 
@@ -56,9 +56,9 @@ Notify_value(*ndis_scheduler) () = ndis_default_scheduler;
 static Notify_client *ndis_sched_nclients;	/* Parallel data structure to
 						 * ndis_clients for use with
 						 * scheduler */
-static u_int    ndis_sched_count;	/* Last valid position (plus one) in
+static unsigned int    ndis_sched_count;	/* Last valid position (plus one) in
 					 * ndis_sched_nclients */
-static u_int    ndis_sched_length;	/* Current length of
+static unsigned int    ndis_sched_length;	/* Current length of
 					 * ndis_sched_nclients */
 
 static Notify_event *ndis_events;	/* List of events currently being
@@ -66,9 +66,9 @@ static Notify_event *ndis_events;	/* List of events currently being
 static Notify_arg *ndis_args;		/* List of event args currently being
 					 * dispatched for a given client
 					 * (parallels ndis_events) */
-static u_int    ndis_event_count;	/* Last valid position (plus one) in
+static unsigned int    ndis_event_count;	/* Last valid position (plus one) in
 					 * ndis_events & ndis_args */
-static u_int    ndis_event_length;	/* Current length of ndis_events &
+static unsigned int    ndis_event_length;	/* Current length of ndis_events &
 					 * ndis_args */
 
 

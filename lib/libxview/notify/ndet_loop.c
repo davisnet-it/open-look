@@ -22,7 +22,10 @@
 #include <xview_private/ndet.h>
 #include <xview_private/nint.h>
 #include <xview_private/ndis.h>	/* For ndis_dispatch */
-#ifndef __linux__
+#if defined(__FreeBSD__)
+#include <sys/syscall.h>
+#include <unistd.h>
+#elif !defined(__linux__)
 #ifndef SVR4
 #include <syscall.h>
 #else /* SVR4 */
@@ -42,7 +45,6 @@
 #include <stdio.h>		/* For temp debugging */
 #include <rpc/rpc.h>
 
-extern int      errno;
 extern Notify_client ndet_auto_nclient;
 
 pkg_private_data u_int ndet_flags = 0;
@@ -63,7 +65,7 @@ extern NTFY_CNDTBL *ntfy_cndtbl[NTFY_LAST_CND];
 
 /* NOTE! This assumes NSIG is 32. Not very portable */
 /* ndet_prev_sigvec needs to start off at all zeros */
-#if !defined(SVR4) && !defined(__linux__)
+#if !defined(SVR4) && !defined(__linux__) && !defined(__FreeBSD__)
 pkg_private_data struct sigvec ndet_prev_sigvec[NSIG] = {
     {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0},
     {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0},
@@ -78,20 +80,30 @@ pkg_private_data struct sigvec ndet_prev_sigvec[NSIG] = {
 pkg_private_data struct sigaction ndet_prev_sigvec[NSIG];
 #endif /* SVR4 */
 
-#if !defined(SVR4) && !defined(__linux__)
+#if !defined(SVR4) && !defined(__linux__) && !defined(__FreeBSD__)
 pkg_private_data struct sigvec ndet_sigvec = {ndet_signal_catcher, 0, 0};
 static int      ndet_signal_code;
 static struct sigcontext *ndet_signal_context;
-#else /* SVR4 */
-pkg_private_data struct sigaction ndet_sigvec =
-#ifndef __linux__
-	{SA_RESTART, {ndet_signal_catcher}, {0}, {0,0}};
+#else /* SVR4 / Linux / FreeBSD */
+
+#ifdef __FreeBSD__
+pkg_private_data struct sigaction ndet_sigvec = {
+    .sa_sigaction = ndet_signal_catcher,
+    .sa_flags = SA_RESTART | SA_SIGINFO
+};
+#elif defined(__linux__)
+pkg_private_data struct sigaction ndet_sigvec = {
+    .sa_sigaction = ndet_signal_catcher,
+    .sa_flags = SA_RESTART | SA_SIGINFO
+};
 #else
-	{.sa_sigaction=ndet_signal_catcher,{0},SA_RESTART,NULL}; /* handler,mask,flags,restorer */
+pkg_private_data struct sigaction ndet_sigvec =
+    {SA_RESTART, {ndet_signal_catcher}, {0}, {0,0}};
 #endif
-	static int      ndet_signal_code;
-	static ucontext_t *ndet_signal_context;
-#endif /* SVR4 */
+
+static int      ndet_signal_code;
+static ucontext_t *ndet_signal_context;
+#endif /* SVR4 / Linux / FreeBSD */
 
 static void ndet_fig_fd_change(void);
 static NTFY_ENUM ndet_fd_change(NTFY_CLIENT *client, NTFY_CONDITION *condition, NTFY_ENUM_DATA context);
@@ -732,7 +744,7 @@ ndet_fig_sig_change()
 		/*
 		 * Don't catch this signal, currently we are
 		 */
-#if !defined(SVR4) && !defined(__linux__)
+#if !defined(SVR4) && !defined(__linux__) && !defined(__FreeBSD__)
 		n = sigvec(sig, &ndet_prev_sigvec[sig],
 			   (struct sigvec *) 0);	/* SYSTEM CALL */
 		ntfy_assert(n == 0, 6 /* Unexpected error: sigvec */);
@@ -760,7 +772,7 @@ ndet_enable_sig(sig)
 	int             n;
 
 	/* Arrange to catch this signal, currently we are not */
-#if !defined(SVR4) && !defined(__linux__)
+#if !defined(SVR4) && !defined(__linux__) && !defined(__FreeBSD__)
 	n = sigvec(sig, &ndet_sigvec, &ndet_prev_sigvec[sig]);
 	/* SYSTEM CALL */
 	ntfy_assert(n == 0, 8 /* Unexpected error: sigvec */);
@@ -785,7 +797,14 @@ pkg_private void ndet_signal_catcher(sig, info, ucontext)
 #if defined(SVR4) || defined(__linux__)
     void        (*old_handler)(int, siginfo_t*, void*) = ndet_prev_sigvec[sig].sa_sigaction;
 #else
-    void        (*old_handler) () = ndet_prev_sigvec[sig].sv_handler;
+#ifdef __FreeBSD__
+    void (*old_handler)() =
+        (ndet_prev_sigvec[sig].sa_flags & SA_SIGINFO)
+        ? (void (*)()) ndet_prev_sigvec[sig].sa_sigaction
+        : (void (*)()) ndet_prev_sigvec[sig].sa_handler;
+#else
+    void (*old_handler)() = ndet_prev_sigvec[sig].sv_handler;
+#endif
 #endif /* SVR4 */
     sigset_t    newmask, oldmask;
 
@@ -826,7 +845,15 @@ Done:
      */
     /*fgao if (old_handler != SIG_DFL && old_handler != SIG_IGN)*/
     if(old_handler != NULL)
+#ifdef __FreeBSD__
+	    if (ndet_prev_sigvec[sig].sa_flags & SA_SIGINFO)
+	        ((void (*)(int, siginfo_t *, void *)) old_handler)
+	            (sig, info, ucontext);
+	    else
+	        ((void (*)(int)) old_handler)(sig);
+#else
 	    old_handler(sig, info, ucontext);
+#endif
 
     /* This write guarentees that the select will return so the signal can
      * be processed.
@@ -1039,12 +1066,12 @@ notify_get_signal_code()
     return (ndet_signal_code);
 }
 
-#if !defined(SVR4) && !defined(__linux__)
+#if !defined(SVR4) && !defined(__linux__) && !defined(__FreeBSD__)
 extern struct sigcontext *
 #else /* SVR4 */
 extern ucontext_t *
 #endif /* SVR4 */
-notify_get_signal_context()
+notify_get_signal_context(void)
 {
     /* Could put check to see if in interrupt (should be) */
     return (ndet_signal_context);

@@ -699,7 +699,7 @@ textsw_prepare_buf_for_es_read(to_read, buf, buf_max_len, fixed_size)
 	} else {
 	    free(*buf);
 	    buf_max_len = *to_read + 1;
-	    *buf = MALLOC((u_int) buf_max_len);
+	    *buf = MALLOC((unsigned int) buf_max_len);
 	}
     }
     return (buf_max_len);

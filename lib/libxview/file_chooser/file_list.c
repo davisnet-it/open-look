@@ -20,6 +20,9 @@
 #include <sys/param.h>
 #include <sys/types.h>
 #include <unistd.h>
+#ifdef __FreeBSD__
+#include <regex.h>
+#endif
 #include <xview/xview.h>
 #include <xview/svrimage.h>
 #include <xview_private/flist_impl.h>
@@ -37,17 +40,8 @@ static void flist_error(File_list_private *private, char *format, ...);
 static int flist_load_dir(File_list_private *private, char *directory);
 static File_list_row *flist_next_row(File_list_row **rows, int row_num);
 static void flist_update_list(File_list_private *private, File_list_row rows[], int num_rows);
-#ifndef __linux__
-#ifdef SVR4
-static int sed, nbra, circf;
-static char *loc1, *loc2, *locs;
-#endif 
 static void flist_compile_regex(File_list_private *private);
 static int flist_match_regex(char *s, File_list_private *private);
-#else 
-static void flist_compile_regex(File_list_private *private);
-static int flist_match_regex(char *s, File_list_private *private);
-#endif 
 static int flist_list_notify(Panel_item item, char *entry_name, Xv_opaque client_data, Panel_list_op op, Event *event, int row);
 static int can_change_to_dir(File_list_private *private, char *path);
 static int go_up_one_directory(File_list_private *private);
@@ -531,11 +525,19 @@ file_list_destroy ( public, status )
     if (status == DESTROY_CLEANUP) {
 	xv_free_ref( private->directory );
 	xv_free_ref( private->regex_pattern );
-#ifdef __linux__
+#if defined(__FreeBSD__)
+	if (private->regex_compile != NULL) {
+		regfree((regex_t *) private->regex_compile);
+		xv_free_ref(private->regex_compile);
+		private->regex_compile = NULL;
+	}
+#elif defined(__linux__)
 	if (private->regex_compile != NULL && private->regex_compile->allocated)
-		xv_free_ref( private->regex_compile->buffer);
+		xv_free_ref(private->regex_compile->buffer);
+	xv_free_ref(private->regex_compile);
+#else
+	xv_free_ref(private->regex_compile);
 #endif
-	xv_free_ref( private->regex_compile );
 	xv_free_ref( private->dotdot_string );
 	if ( private->dir_ptr )
 	    (void) closedir( private->dir_ptr );
@@ -1153,43 +1155,98 @@ flist_update_list( private, rows, num_rows )
 
 /****************************************************************************/
 
-#ifndef __linux__
+#if defined(__FreeBSD__)
+
 /*
- * Front end to regexp(3).
+ * FreeBSD: use the POSIX.2 regular-expression interface.
+ */
+static void
+flist_compile_regex( private )
+     File_list_private *private;
+{
+    regex_t *re;
+    int rc;
+
+    if (private->regex_compile != NULL) {
+        regfree((regex_t *) private->regex_compile);
+        xv_free_ref(private->regex_compile);
+        private->regex_compile = NULL;
+    }
+
+    re = xv_alloc_n(regex_t, 1);
+
+    rc = regcomp(re,
+                 private->regex_pattern,
+                 REG_EXTENDED | REG_NOSUB);
+
+    if (rc != 0) {
+        xv_free_ref(re);
+        private->regex_compile = NULL;
+        xv_error(0,
+                 ERROR_STRING,
+                 XV_MSG("Invalid regular expression!"),
+                 ERROR_PKG,
+                 FILE_LIST,
+                 NULL);
+        return;
+    }
+
+    /*
+     * flist_impl.h declares regex_compile as char * on non-Linux
+     * systems.  Keep that ABI and cast it back to regex_t * when used.
+     */
+    private->regex_compile = (char *) re;
+}
+
+static int
+flist_match_regex( s, private )
+     char *s;
+     File_list_private *private;
+{
+    regex_t *re = (regex_t *) private->regex_compile;
+
+    if (re == NULL)
+        return 0;
+
+    return regexec(re, s, 0, NULL, 0) == 0;
+}
+
+#elif !defined(__linux__)
+
+/*
+ * Front end to the historical regexp(3) interface.
  *
- * BUG:  regexp is *not* safe for Multibyte characters!
+ * BUG: regexp is *not* safe for Multibyte characters!
  * The only pattern matching routines on Solaris 2.x at this time
  * that can deal with multibyte are in libgen, which is *only* a
- * '.a' file.  Thus, XView can't reference it without breaking 
+ * '.a' file.  Thus, XView can't reference it without breaking
  * binary compatibility, and portability.
  *
  * Once the POSIX.2/XPG interface(s) become available on Solaris,
  * that should be used instead.
  */
-#define INIT		register char *sp = instring;
-#define GETC()		(*sp++)
-#define PEEKC()		(*sp)
-#define UNGETC(c)	(--sp)
-#define RETURN(c)	return c;
-#define ERROR(c)	xv_error(0, ERROR_STRING, XV_MSG("Invalid regular expression!"), \
-				 ERROR_PKG, FILE_LIST, NULL)
+#define INIT            register char *sp = instring;
+#define GETC()          (*sp++)
+#define PEEKC()         (*sp)
+#define UNGETC(c)       (--sp)
+#define RETURN(c)       return c;
+#define ERROR(c)        xv_error(0, ERROR_STRING, XV_MSG("Invalid regular expression!"), \
+                                 ERROR_PKG, FILE_LIST, NULL)
 
 /*
  * Note:  This junk was put here reguarding bug 1120422, CRT#701
  * It WILL generate compiler warnings!  However, it does make the
  * symbols local, which is what we want.  This was verified with 'nm'.
- * 
+ *
  * ifdef'd for SVR4 because it causes the 4.x MIT build to fail, not just print
  * warnings.
  */
 #ifdef SVR4
-static int	sed, nbra, circf;
-static char	*loc1, *loc2, *locs;
+static int sed, nbra, circf;
+static char *loc1, *loc2, *locs;
 #endif /* SVR4 */
 
-
 #include <regexp.h>
-
 
 static void
 flist_compile_regex( private )
@@ -1200,18 +1257,17 @@ flist_compile_regex( private )
     size_t num_bytes;
 
     end_ptr
-	= compile( private->regex_pattern,
-		  compile_buf, 
-		  &(compile_buf[MAXPATHLEN+1]),
-		  '\0' );
+        = compile( private->regex_pattern,
+                  compile_buf,
+                  &(compile_buf[MAXPATHLEN+1]),
+                  '\0' );
 
     num_bytes = (size_t) (end_ptr - compile_buf);
 
     xv_free_ref( private->regex_compile );
     private->regex_compile = xv_alloc_n(char, num_bytes);
     (void) XV_BCOPY(compile_buf, private->regex_compile, num_bytes);
-} 
-
+}
 
 static int
 flist_match_regex( s, private )
@@ -1223,36 +1279,42 @@ flist_match_regex( s, private )
 
 #else /* __linux__ */
 
-/* Linux does not have regexp.h or compile()/step(). Use regex.h and
- * re_compile_pattern()/re_match() instead. */
-
+/*
+ * Linux does not have regexp.h or compile()/step().
+ * Use the GNU regex interface already expected by this port.
+ */
 static void
 flist_compile_regex( private )
      File_list_private *private;
 {
-
     if (private->regex_compile == NULL) {
         private->regex_compile = xv_alloc_n(regex_t, 1);
         private->regex_compile->translate = NULL;
     }
+
     if (private->regex_compile->allocated == 0) {
         private->regex_compile->buffer = xv_alloc_n(char, MAXPATHLEN + 1);
         private->regex_compile->allocated = MAXPATHLEN + 1;
     }
-    re_compile_pattern(private->regex_pattern, strlen(private->regex_pattern),
-			private->regex_compile);
-} 
+
+    re_compile_pattern(private->regex_pattern,
+                       strlen(private->regex_pattern),
+                       private->regex_compile);
+}
 
 static int
 flist_match_regex( s, private )
      char *s;
      File_list_private *private;
 {
-    if (private->regex_compile == NULL || private->regex_compile->allocated == 0)
+    if (private->regex_compile == NULL ||
+        private->regex_compile->allocated == 0)
         return 0;
+
     return (re_match(private->regex_compile, s, strlen(s), 0, NULL) != -1);
 }
-#endif /* __linux__ */
+
+#endif /* __FreeBSD__ / __linux__ */
 /****************************************************************************/
 
 

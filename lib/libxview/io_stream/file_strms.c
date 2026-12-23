@@ -82,9 +82,7 @@ xv_file_input_stream_set_pos(in, n)
 }
 
 static int
-xv_file_input_stream_ungetc(c, in)
-    char            c;
-    STREAM         *in;
+xv_file_input_stream_ungetc(char c, STREAM  *in)
 {
     GetFISData;
     if (c == '\n' && data->lineno != -1)
@@ -194,9 +192,7 @@ xv_file_output_stream_flush(out)
 }
 
 static int
-xv_file_output_stream_putc(c, out)
-    char            c;
-    STREAM         *out;
+xv_file_output_stream_putc(char c, STREAM *out)
 {
     GetFOSData;
     if (c == '\n' && data->lineno != -1)

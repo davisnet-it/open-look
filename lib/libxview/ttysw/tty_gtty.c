@@ -30,6 +30,23 @@
  *	they're almost certain to get out of sync with the kernel's defaults
  *	(which is what they're intended to be).
  */
+#ifdef __FreeBSD__
+#include <unistd.h>
+#include <sys/ttydefaults.h>
+
+#ifndef IBSHIFT
+#define IBSHIFT 0
+#endif
+
+#ifndef CEOL2
+#define CEOL2 _POSIX_VDISABLE
+#endif
+
+#ifndef CNUL
+#define CNUL _POSIX_VDISABLE
+#endif
+#endif
+
 #ifdef	XV_USE_TERMIOS
 
 #if defined(__linux__) && !defined(CINTR)

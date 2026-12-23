@@ -7,6 +7,7 @@
  * Adapted to the CMake build system by Tomaz Stih
  *
  */
+#include <unistd.h>
 #include <xview_private/tty_init_.h>
 #include <xview_private/cim_size_.h>
 #include <xview_private/csr_init_.h>
@@ -39,7 +40,11 @@
 #endif	/* XV_USE_SVR4_PTYS */
 
 #ifndef SVR4
+#ifdef __FreeBSD__
+#include <utmpx.h>
+#else
 #include <utmp.h>
+#endif
 #else
  /* #include <sys/sigaction.h> */  /* vmh - 7/16/90 The compiler chokes
   * on the redefinition of sigaction, and on siginfo_t. Removing this
@@ -98,7 +103,6 @@
 #endif
 
 #ifdef __linux__
-#include <unistd.h>
 #endif
 
 #ifndef SVR4
@@ -984,7 +988,24 @@ gotpty:
  * logged in to the pty.
  */
 /* BUG ALERT: No XView prefix */
-/* static */ int
+/* static */ #ifdef __FreeBSD__
+
+int
+updateutmp(char *username, int ttyslotuse, int ttyfd)
+{
+    /*
+     * FreeBSD uses utmpx instead of the historical utmp/ttyslot API.
+     * Session accounting is skipped for now.
+     */
+    (void)username;
+    (void)ttyslotuse;
+    (void)ttyfd;
+
+    return 0;
+}
+
+#else
+
 updateutmp(username, ttyslotuse, ttyfd)
     char           *username;
     int             ttyslotuse, ttyfd;
@@ -1059,6 +1080,8 @@ updateutmp(username, ttyslotuse, ttyfd)
     }
     return (ttyslotuse);
 }
+
+#endif /* __FreeBSD__ */
 #else /* __linux__ */
 /* Linux version of updateutmp uses the getutXX functions, we don't
  * need no ttyslot() or direct writing to /etc/utmp */

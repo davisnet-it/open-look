@@ -7,6 +7,7 @@
  * Adapted to the CMake build system by Tomaz Stih
  *
  */
+#include <stddef.h>
 #include <xview_private/fm_set_.h>
 #include <xview_private/attr_.h>
 #include <xview_private/defaults_.h>

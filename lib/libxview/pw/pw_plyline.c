@@ -19,7 +19,7 @@ Xv_public int
 pw_polyline(pw, dx, dy, npts, ptlist, mvlist, brush, tex, op)
     int             npts, op;
     int             dx, dy;
-    u_char         *mvlist;
+    unsigned char         *mvlist;
     struct pr_brush *brush;
     Xv_opaque       pw;
     struct pr_pos  *ptlist;
@@ -36,7 +36,7 @@ pw_polyline(pw, dx, dy, npts, ptlist, mvlist, brush, tex, op)
     int             p_len;
     register int    i, j;
     short           start, close = 0;
-    u_char         *t_mvlist;
+    unsigned char         *t_mvlist;
     XPoint         *points;
 
     points = (XPoint *) xv_malloc(npts * sizeof(XPoint));

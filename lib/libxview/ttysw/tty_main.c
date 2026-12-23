@@ -513,7 +513,7 @@ ttysw_pty_input(ttysw, pty)
 {
     struct strbuf	ctlbuf;
     struct strbuf	databuf;
-    u_char		ctlbyte;	/* buffer for control part of msg */
+    unsigned char		ctlbyte;	/* buffer for control part of msg */
     int			flags = 0;
     register int	rv;
 #ifdef OW_I18N

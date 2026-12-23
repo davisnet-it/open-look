@@ -10,7 +10,15 @@
 #include <xview_private/sys_fcntl_.h>
 #ifndef SVR4
 #ifndef __linux__
+#ifdef __FreeBSD__
+#include <sys/syscall.h>
+#else
+#ifdef __FreeBSD__
+#include <sys/syscall.h>
+#else
 #include <syscall.h>
+#endif
+#endif
 #else
 #include "linux_select.h"
 #endif

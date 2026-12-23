@@ -118,7 +118,7 @@ typedef struct xv_cmsdata {
 } Xv_cmsdata;
 
 typedef struct xv_singlecolor {
-    u_char 	red, green, blue;
+    unsigned char 	red, green, blue;
 } Xv_singlecolor;
 
 

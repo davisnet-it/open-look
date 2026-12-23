@@ -195,7 +195,7 @@ panel_make_image(font, dest, type_code, value, bold_desired,
 	image_set_string_wc(dest, str);
 #else
 	    value_str = "";
-	if (!(str = (char *) panel_strsave((u_char *) value_str)))
+	if (!(str = (char *) panel_strsave((unsigned char *) value_str)))
 	    return (size);
 #ifdef __linux__
 /* XView bug: This routine sometimes used a value that was already freed,
@@ -570,7 +570,7 @@ panel_paint_image(panel, image, rect, inactive_item, color_index)
 #else
 		panel_paint_text(pw, font_xid, color_index,
 				 rect->r_left, baseline_y,
-				 (u_char *) image_string(image));
+				 (unsigned char *) image_string(image));
 #endif /* OW_I18N */
 	    } else {
 		/* Paint multiple lines starting from top of label rect */
@@ -595,7 +595,7 @@ panel_paint_image(panel, image, rect, inactive_item, color_index)
 			baseline_x = rect->r_left + rect->r_width - size.x;
 			panel_paint_text(pw, font_xid, color_index,
 			    baseline_x, baseline_y,
-			    (u_char *) &str[line_start]);
+			    (unsigned char *) &str[line_start]);
 #endif /* OW_I18N */
 			if (newline_found)
 			    str[i] = '\n';

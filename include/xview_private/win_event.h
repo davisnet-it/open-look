@@ -170,7 +170,7 @@ typedef	enum vuid_device {
 /*
  * More workstation device definitions.  These are virtual locator
  * related event code assignments.  Values for these events are int.
- * VLOC_BATCH's value is a u_int that describes the number of events
+ * VLOC_BATCH's value is a unsigned int that describes the number of events
  * that follow that should be treated as a batch.
  */
 #define	MOUSE_DEVID	WORKSTATION_DEVID	/* Backward compatibility */
@@ -222,8 +222,8 @@ typedef	enum vuid_device {
  * key.
  */
 typedef	struct firm_event {
-	u_short		id;	/* Event's unique id */
-	u_char		pair_type;	/* Event pair's type */
+	unsigned short		id;	/* Event's unique id */
+	unsigned char		pair_type;	/* Event pair's type */
 #define	FE_PAIR_NONE		0	/* pair is not defined */
 #define	FE_PAIR_SET		1	/* pair is accompanying id to set to
 					   this events value */
@@ -235,7 +235,7 @@ typedef	struct firm_event {
 					   be set to the sum of its current
 					   value and the delta indicated by
 					   this event's value */
-	u_char		pair;	/* Event id's associated delta|absolute|pair
+	unsigned char		pair;	/* Event id's associated delta|absolute|pair
 				   offset within id's segment (minus id's
 				   address) */
 	int		value;	/* Event's value */

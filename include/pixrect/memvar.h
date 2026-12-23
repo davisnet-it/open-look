@@ -72,7 +72,7 @@ struct mprp_data {
 	    + (((mprd)->md_offset.x+(xo)) >> 3) &~ 1))
 
 #define mprd8_addr(mprd, xo, yo, d)					\
-	 ((u_char *)(							\
+	 ((unsigned char *)(							\
 	     (int)(mprd)->md_image					\
 	    + pr_product((mprd)->md_linebytes,(mprd)->md_offset.y+(yo)) \
 	    + (pr_product((mprd)->md_offset.x+(xo), (d)) >> 3) )  )
@@ -85,7 +85,7 @@ struct mprp_data {
 #define	mprs_skew(mprs)		_mprs_skew((struct pr_prpos *)&(mprs))
 
 short	*_mprs_addr();
-u_char	*_mprs8_addr();
+unsigned char	*_mprs8_addr();
 int	_mprs_skew();
 
 /*

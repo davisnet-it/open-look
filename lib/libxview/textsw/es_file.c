@@ -17,7 +17,15 @@
 #include <stdlib.h>
 #include <dirent.h>
 #else
+#ifdef __FreeBSD__
+#include <dirent.h>
+#else
+#ifdef __FreeBSD__
+#include <dirent.h>
+#else
 #include <sys/dir.h>
+#endif
+#endif
 #endif /* SVR4 */
 #include <sys/errno.h>
 #include <sys/param.h>
@@ -43,8 +51,12 @@
 /* martin.buck@bigfoot.com */
 #include <errno.h>
 #else
+#ifdef __FreeBSD__
+extern int errno;
+#else
 extern int      errno, sys_nerr;
 extern char    *sys_errlist[];
+#endif
 #endif
 
 typedef struct _es_file_buf {

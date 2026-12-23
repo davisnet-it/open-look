@@ -64,7 +64,7 @@ nint_push_callout(client, cond)
 #if defined(__alpha) || defined(_XV_API_BROKEN_64BIT) || defined(__amd64__)
     stack_cond->data.an_u_int = (unsigned long) client->nclient;
 #else
-    stack_cond->data.an_u_int = (u_int) client->nclient;
+    stack_cond->data.an_u_int = (unsigned int) client->nclient;
 #endif
     stack_cond->next = NTFY_CONDITION_NULL;
     /* Bump stack pointer */
@@ -105,7 +105,7 @@ nint_alloc_stack()
 	/* Allocate new stack */
 	nint_stack_size += NTFY_FUNCS_MAX * 2;
 	if ((nint_stack = (NTFY_CONDITION *)
-	   ntfy_malloc((u_int) nint_stack_size * sizeof(NTFY_CONDITION))) ==
+	   ntfy_malloc((unsigned int) nint_stack_size * sizeof(NTFY_CONDITION))) ==
 	    NTFY_CONDITION_NULL)
 	    return (notify_errno);
 	/* Copy old to new stack */

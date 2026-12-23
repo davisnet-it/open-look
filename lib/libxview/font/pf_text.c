@@ -117,7 +117,7 @@ xv_pf_textbatch(dst, lenp, pf, str)
 	    break;
 	}
 	len--;
-	pc = &pf->pf_char[(u_char) * str++];
+	pc = &pf->pf_char[(unsigned char) * str++];
 	/* if (pc->pc_pr) { */
 	dst->pr = pc->pc_pr;
 	/*
@@ -175,7 +175,7 @@ xv_pf_textbound(bound, len, pf, str)
      */
     while (len > 0) {
 	len--;
-	pc = &pf->pf_char[(u_char) * str++];
+	pc = &pf->pf_char[(unsigned char) * str++];
 	/*
 	 * Character begins at its home location.
 	 */

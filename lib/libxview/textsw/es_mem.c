@@ -23,10 +23,10 @@
 typedef struct es_mem_text {
     Es_status       status;
     CHAR           *value;
-    u_int           length;
-    u_int           position;
-    u_int           max_length;
-    u_int           initial_max_length;
+    unsigned int           length;
+    unsigned int           position;
+    unsigned int           max_length;
+    unsigned int           initial_max_length;
     Xv_opaque       client_data;
 }               Es_mem_text;
 typedef Es_mem_text *Es_mem_data;
@@ -38,7 +38,7 @@ static int es_mem_set(Es_handle esh, Attr_avlist attrs);
 static Es_index es_mem_get_length(Es_handle esh);
 static Es_index es_mem_get_position(Es_handle esh);
 static Es_index es_mem_set_position(Es_handle esh, Es_index pos);
-static Es_index es_mem_read(Es_handle esh, u_int len, register CHAR *bufp, u_int *resultp);
+static Es_index es_mem_read(Es_handle esh, unsigned int len, register CHAR *bufp, unsigned int *resultp);
 static Es_index es_mem_replace(Es_handle esh, int end, int new_len, CHAR *new, int *resultp);
 
 static struct es_ops es_mem_ops = {
@@ -55,7 +55,7 @@ static struct es_ops es_mem_ops = {
 
 Pkg_private     Es_handle
 es_mem_create(max, init)
-    u_int           max;
+    unsigned int           max;
     CHAR           *init;
 {
     Es_handle       esh = NEW(Es_object);
@@ -202,7 +202,7 @@ es_mem_set_position(esh, pos)
 static          Es_index
 es_mem_read(esh, len, bufp, resultp)
     Es_handle       esh;
-    u_int           len, *resultp;
+    unsigned int           len, *resultp;
     register CHAR  *bufp;
 {
     register Es_mem_data private = ABS_TO_REP(esh);

@@ -10,6 +10,11 @@
 #ifndef _xview_private_ttysw_impl_h_already_included
 #define _xview_private_ttysw_impl_h_already_included
 
+#ifdef __FreeBSD__
+#include <termios.h>
+#endif
+
+
 /*
  * A tty subwindow is a subwindow type that is used to provide a
  * terminal emulation for teletype based programs.
@@ -130,9 +135,13 @@ typedef struct ttysubwindow {
 #   ifdef XV_USE_TERMIOS
     struct termios	termios;
 #   else /* XV_USE_TERMIOS */
+#ifdef __FreeBSD__
+    struct termios      termios;
+#else
     struct sgttyb	sgttyb;
     struct tchars	tchars;
     struct ltchars	ltchars;
+#endif
 #   endif /* XV_USE_TERMIOS */
     /*
      * The next two fields record the current pty remote mode state and the
@@ -211,7 +220,11 @@ typedef Ttysw_view_object* 	Ttysw_view_handle;
  * Access functions for tty characteristics.
  */
 #ifdef	XV_USE_TERMIOS
-#define	tty_gettabs(t)		((t)->termios.c_oflag & XTABS)
+#ifdef __FreeBSD__
+#define tty_gettabs(t)          ((t)->termios.c_oflag & OXTABS)
+#else
+#define tty_gettabs(t)          ((t)->termios.c_oflag & XTABS)
+#endif
 #if !defined(__linux__) || defined(VDSUSP)
 #define	tty_getdsuspc(t)	((int) ((t)->termios.c_cc[VDSUSP]))
 #else

@@ -61,7 +61,11 @@
 #ifdef SVR4
 #include <dirent.h>
 #else
+#ifdef __FreeBSD__
+#include <dirent.h>
+#else
 #include <sys/dir.h>
+#endif
 #endif /* SVR4 */
 
 static int textsw_view_chain_notify(register Textsw_folio folio, Attr_avlist attributes);

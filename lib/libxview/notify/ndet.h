@@ -93,7 +93,7 @@ notify_get_prioritizer_func
 /*
  * Detector global data
  */
-extern	u_int	ndet_flags;		/* Flags */
+extern	unsigned int	ndet_flags;		/* Flags */
 #define	NDET_STOP		0x01	/* Ntfy_stop called */
 #define	NDET_FD_CHANGE		0x02	/* A fd condition changed */
 #define	NDET_SIGNAL_CHANGE	0x04	/* A signal condition changed */
@@ -176,7 +176,7 @@ typedef struct ndet_enum_send {
 typedef	struct  ndet_enum_itimer {
 	int		enqueued;	/* Not zero if enqd notification */
 	NTFY_TYPE	type;		/* One of NTFY_*_ITIMER */
-	u_int		polling_bit;	/* One of NDET_*_POLL */
+	unsigned int		polling_bit;	/* One of NDET_*_POLL */
 	int		signal;		/* SIGALRM | SIGVTALRM */
 	int		which;		/* VIRTUAL_ITIMER | REAL_ITIMER */
 	struct timeval	(*min_func)();	/* Returns the interval that a given

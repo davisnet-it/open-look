@@ -25,7 +25,7 @@ xv_pf_ttext(prpos, op, pf, str)
     register int    errors = 0;
 
     while (*str != 0) {
-	pc = &pf->pf_char[(u_char) * str++];
+	pc = &pf->pf_char[(unsigned char) * str++];
 	if (spr = pc->pc_pr)
 	    errors |= pr_stencil(prpos.pr,
 				 dx + pc->pc_home.x, dy + pc->pc_home.y,

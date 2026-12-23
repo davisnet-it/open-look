@@ -1862,7 +1862,7 @@ InitGlobals(dpy, cmdDB)
     userDB = GetUserDefaults(dpy);
 
     ScanResourceItemTable(dpy, LocaleItemTable, cmdDB, NULL, SR_IMMUTABLE);
-    ScanResourceItemTable(dpy, LocaleItemTable, userDB, NULL, NULL);
+    ScanResourceItemTable(dpy, LocaleItemTable, userDB, NULL, 0UL);
 
 #ifdef OW_I18N_L3
     setOLLCPosix();

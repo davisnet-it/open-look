@@ -77,9 +77,7 @@ string_input_stream_set_pos(in, n)
 }
 
 static int
-string_input_stream_ungetc(c, in)
-    char            c;
-    STREAM         *in;
+string_input_stream_ungetc(char c, STREAM *in)
 {
     GetSISData;
 
@@ -171,9 +169,7 @@ string_output_stream_close(out)
 }
 
 static int
-string_output_stream_putc(c, out)
-    char            c;
-    STREAM         *out;
+string_output_stream_putc(char c, STREAM *out)
 {
     GetSOSData;
 

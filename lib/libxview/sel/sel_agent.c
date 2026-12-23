@@ -1548,12 +1548,18 @@ waitforReadableTimeout(display, timeout)
 #else
 	FD_SET(display->fd, &select_ibits);
 #endif
-#ifndef SVR4
+#if defined(__FreeBSD__) || defined(SVR4)
+#ifdef X11R6
+	result = select(ConnectionNumber(display) + 1,
+			&select_ibits, NULL, NULL, timeout);
+#else
+	result = select(display->fd + 1,
+			&select_ibits, NULL, NULL, timeout);
+#endif
+#else
 	result = select(max_fds, &select_ibits,
 			(fd_set *) NULL, (fd_set *) NULL, timeout);
-#else /* SVR4 */
-	result = select(display->fd + 1, &select_ibits, NULL, NULL, timeout);
-#endif /* SVR4 */
+#endif
 	if (result == -1 && errno != EINTR)
 	{
 	    complain("Select call returned error");

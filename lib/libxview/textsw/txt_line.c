@@ -74,7 +74,7 @@ do_sel_line_proc(folio, ie)
 	    prev = 0;
 	} else {
 	    ev_find_in_esh(folio->views->esh, buf, buf_fill_len,
-		       (Es_index) 0, (u_int) line_no - 1, 0, &first, &prev);
+		       (Es_index) 0, (unsigned int) line_no - 1, 0, &first, &prev);
 	    if (first == ES_CANNOT_SET) {
 		window_bell(WINDOW_FROM_VIEW(view));
 		return TRUE;

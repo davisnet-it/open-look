@@ -171,7 +171,7 @@ EXTERN_FUNCTION (int pw_polygon_2, ( struct pixwin *pw, int dx, int
 dy, int nbds, int *npts, struct pr_pos *vlist, int op, struct pixrect
 *spr, int sx, int sy ) );
 EXTERN_FUNCTION (int pw_polyline, ( Xv_opaque pw, int dx, int dy, int
-npts, struct pr_pos *ptlist, u_char *mvlist, struct pr_brush *brush,
+npts, struct pr_pos *ptlist, unsigned char *mvlist, struct pr_brush *brush,
 Pr_texture *tex, int
 op ));
 EXTERN_FUNCTION (int pw_polypoint, ( Xv_opaque pw, int dx, int dy, int

@@ -38,7 +38,7 @@ nint_next_callout(nclient, type)
 #if defined(__alpha) || defined(_XV_API_BROKEN_64BIT) || defined(__amd64__)
 	stack_cond->data.an_u_int != (unsigned long) nclient) {
 #else
-	stack_cond->data.an_u_int != (u_int) nclient) {
+	stack_cond->data.an_u_int != (unsigned int) nclient) {
 #endif
 	ntfy_set_errno(NOTIFY_INVAL);
 	goto Error;

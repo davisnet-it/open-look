@@ -178,7 +178,7 @@ ttysw_sigwinch(ttysw)
      * SIGWINCHes on resize.
      */
     /* Notify process group that terminal has changed. */
-#ifdef __linux__
+#if defined(__linux__) || defined(__FreeBSD__)
     /* Under Linux, we can use this ioctl only on the master pty,
      * otherwise we'll get ENOTTY. It seems to return the right process
      * group nevertheless.
@@ -195,7 +195,7 @@ ttysw_sigwinch(ttysw)
      * completed ttysw_fork yet (or even tried to do it yet).
      */
 #ifndef __linux__
-    if (getpgrp(0) != pgrp)
+    if (getpgrp() != pgrp)
 #else
     if (getpgrp() != pgrp)
 #endif

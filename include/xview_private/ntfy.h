@@ -10,7 +10,7 @@
 #ifndef	NTFY_DEFINED
 #define	NTFY_DEFINED
 
-#if defined(__linux__) && defined(__GLIBC__)
+#if (defined(__linux__) && defined(__GLIBC__)) || defined(__FreeBSD__)
 /* sigisemptyset gets prototyped in /usr/include/signal.h iff __USE_GNU is
  * defined. So we only prototype it ourselves if __USE_GNU isn't defined.
  * I'd prefer a cleaner solution, but I can't think of one at the moment :-(
@@ -88,7 +88,7 @@ typedef struct	ntfy_client {
 					/* Hint when searching conditions */
 	Notify_value (*prioritizer)();	/* Function to call to do notification
 					   prioritization (defaults if null) */
-	u_int	flags;			/* Per client boolean state */
+	unsigned int	flags;			/* Per client boolean state */
 #define	NCLT_EVENT_PROCESSING	0x01	/* Dispatcher in process of notifying
 					   client of client event */
 } NTFY_CLIENT;
@@ -136,7 +136,7 @@ typedef struct ntfy_condition {
 #if defined(__alpha) || defined(__x86_64__) || defined(__ia64__) || defined(_XV_API_BROKEN_64BIT) || defined(__amd64__)
 		unsigned long an_u_int;
 #else
-		u_int	an_u_int;	/* Generic unsigned int used for
+		unsigned int	an_u_int;	/* Generic unsigned int used for
 					   instance matching */
 #endif
 		Notify_event event;	/* NTFY_*_EVENT */
@@ -163,7 +163,13 @@ typedef struct ntfy_condition {
 typedef	struct ntfy_wait3_data {
 	int	pid;			/* Process waiting for */
 #if !defined(SVR4) && !defined(__linux__)
-	union	wait status;		/* Return value from wait3 */
+
+	#ifdef __FreeBSD__
+	int status;                 /* Return value from wait3 */
+	#else
+	union wait status;          /* Return value from wait3 */
+	#endif
+
 #else /* SVR4 */
 	int 	status;		/* Return value from wait3 */
 #endif
@@ -197,17 +203,23 @@ extern	int ntfy_nodes_avail;	/* count of nodes available without having
 extern	sigset_t ntfy_sigs_delayed;/* Bit mask of signals received while in
 				      critical section */
 
-#if defined(__linux__) && defined(__GLIBC__)
-/* martin.buck@bigfoot.com */
+
+
+
+#if defined(__FreeBSD__)
+#define sigisempty(s) sigisemptyset(s)
+#elif defined(__linux__) && defined(__GLIBC__)
 #define sigisempty(s) sigisemptyset(s)
 #else
 #ifdef SVR4
-#define sigisempty(s)   (!(((s)->__sigbits[0]) | ((s)->__sigbits[1])   \
-                        | ((s)->__sigbits[2]) | ((s)->__sigbits[3])))
+#define sigisempty(s)   (!(((s)->__sigbits[0]) | ((s)->__sigbits[1]) | \
+                            ((s)->__sigbits[2]) | ((s)->__sigbits[3])))
 #else
 #define sigisempty(s)   (!(*(s)))
 #endif
 #endif
+
+
 
 /*
  * Critical section protection macros.  A critical section is any section
