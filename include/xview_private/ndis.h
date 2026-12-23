@@ -84,7 +84,7 @@ notify_get_scheduler_func
 /*
  * Dispatcher global data.  The dispatcher uses ndis_/NDIS_ name prefices.
  */
-extern	u_int	ndis_flags;		/* Flags */
+extern	unsigned int	ndis_flags;		/* Flags */
 #define	NDIS_EVENT_QUEUED	0x01	/* A safe client event has been queued
 					   and therefore notify_client should
 					   try rerunning the currently running

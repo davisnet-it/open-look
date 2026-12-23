@@ -22,7 +22,6 @@
 
 static int textsw_do_put(register Textsw_view_handle view, int local_operands);
 
-extern int      errno;
 
 Pkg_private void
 textsw_begin_put(view, inform_svc)

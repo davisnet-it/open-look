@@ -14,7 +14,11 @@
 #include <xview_private/ntfy.h>
 
 #if !defined(SVR4) && !defined(linux)
+#ifdef __FreeBSD__
+Notify_value notify_next_wait3_func(Notify_client nclient, int pid, int *status, struct rusage *rusage);
+#else
 Notify_value notify_next_wait3_func(Notify_client nclient, int pid, union wait *status, struct rusage *rusage);
+#endif
 #else /* SVR4 */
 Notify_value notify_next_wait3_func(Notify_client nclient, int pid, int *status, struct rusage *rusage);
 #endif /* SVR4 */

@@ -67,7 +67,7 @@ EXTERN_FUNCTION (Attr_avlist copy_va_to_av, (va_list valist, Attr_avlist avlist,
  * Defines governing tty mode and pty behavior.  (These are relevant to the
  * ttysw code.)
  */
-#ifdef __linux__
+#if defined(__linux__) || defined(__FreeBSD__)
 #define	XV_USE_TERMIOS
 #undef	XV_USE_SVR4_PTYS
 #else

@@ -438,7 +438,7 @@ termsw_folio_init_internal(parent, termsw_folio, avlist)
 
     /* Set the PTY to operate as a "remote terminal". */
     fd = (int) xv_get(termsw_public, TTY_PTY_FD);
-#if !defined(__linux__) || defined(TIOCREMOTE)
+#ifdef TIOCREMOTE
     (void) ioctl(fd, TIOCREMOTE, &on);
 #endif
     ttysw_folio->remote = ttysw_folio->pending_remote = on;

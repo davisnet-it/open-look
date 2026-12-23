@@ -58,12 +58,12 @@ static Xv_opaque ttysw_set_internal(Tty tty_public, Attr_attribute avlist[]);
 #endif
 static Xv_opaque ttysw_get_internal(Tty tty_public, int *status, Tty_attribute attr, va_list args);
 #if !defined(SVR4) && !defined(linux)
-static void tty_quit_on_death(Ttysw_folio client, int pid, union wait *status, struct rusage *rusage);
+static void tty_quit_on_death(Ttysw_folio client, int pid, int *status, struct rusage *rusage);
 #else
 static void tty_quit_on_death(Ttysw_folio client, int pid, int *status, struct rusage *rusage);
 #endif
 #if !defined(SVR4) && !defined(linux)
-static void tty_handle_death(Ttysw_folio tty_folio_private, int pid, union wait *status, struct rusage *rusage);
+static void tty_handle_death(Ttysw_folio tty_folio_private, int pid, int *status, struct rusage *rusage);
 #else
 static void tty_handle_death(Ttysw_folio tty_folio_private, int pid, int *status, struct rusage *rusage);
 #endif
@@ -530,7 +530,7 @@ tty_quit_on_death(client, pid, status, rusage)
     Ttysw_folio     client;
     int             pid;
 #if !defined(SVR4) && !defined(linux)
-    union wait     *status;
+    int            *status;
 #else
     int     *status;
 #endif
@@ -582,7 +582,7 @@ tty_handle_death(tty_folio_private, pid, status, rusage)
     Ttysw_folio     tty_folio_private;
     int             pid;
 #if !defined(SVR4) && !defined(linux)
-    union wait     *status;
+    int            *status;
 #else
     int     *status;
 #endif

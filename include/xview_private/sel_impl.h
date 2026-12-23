@@ -51,7 +51,7 @@ typedef struct sel_info {
     Atom	    rank;
     char	    *rank_name;
     struct timeval  time;
-    u_int	    timeout;
+    unsigned int	    timeout;
     Display         *dpy;
 } Sel_info;
 

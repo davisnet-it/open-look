@@ -12,7 +12,9 @@
 
 #ifndef FILE
 #if !defined(SVR4) && !defined(__linux__)
+#ifndef __FreeBSD__
 #undef NULL
+#endif
 #endif /* SVR4 */
 #include <stdio.h>
 #endif /* FILE */

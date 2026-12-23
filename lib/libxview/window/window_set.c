@@ -1314,7 +1314,7 @@ unset_mask_bit(mask, value, win_public)
 	if (isworkstationdevid((int) value))
 	    win_unsetinputcodebit(mask, (int) value);
 	else
-	    win_keymap_unset_smask(win_public, (u_short) value);
+	    win_keymap_unset_smask(win_public, (unsigned short) value);
 
 	break;
     }

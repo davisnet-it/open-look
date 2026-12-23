@@ -11,6 +11,10 @@
 #ifdef __linux__
 #include <sys/time.h>
 #include <sys/param.h> /* for howmany() */
+
+#ifndef howmany
+#define (((x) + ((y) - 1)) / (y)) (((x) + ((y) - 1)) / (y))
+#endif
 #endif
 #include <sys/types.h>
 #include <xview_private/ultrix_cpt.h>
@@ -22,7 +26,7 @@ ntfy_fd_cmp_and(a, b)
 {
     register int    i;
 
-    for (i = 0; i < howmany(FD_SETSIZE, NFDBITS); i++)
+    for (i = 0; i < (((FD_SETSIZE) + ((NFDBITS) - 1)) / (NFDBITS)); i++)
 	if (a->fds_bits[i] & b->fds_bits[i])
 	    return (1);
     return (0);
@@ -36,7 +40,7 @@ ntfy_fd_cmp_or(a, b)
 {
     register int    i;
 
-    for (i = 0; i < howmany(FD_SETSIZE, NFDBITS); i++)
+    for (i = 0; i < (((FD_SETSIZE) + ((NFDBITS) - 1)) / (NFDBITS)); i++)
 	if (a->fds_bits[i] | b->fds_bits[i])
 	    return (1);
     return (0);
@@ -50,7 +54,7 @@ ntfy_fd_anyset(a)
 {
     register int    i;
 
-    for (i = 0; i < howmany(FD_SETSIZE, NFDBITS); i++)
+    for (i = 0; i < (((FD_SETSIZE) + ((NFDBITS) - 1)) / (NFDBITS)); i++)
 	if (a->fds_bits[i])
 	    return (1);
     return (0);
@@ -64,7 +68,7 @@ fd_set
 {
     register int    i;
 
-    for (i = 0; i < howmany(FD_SETSIZE, NFDBITS); i++)
+    for (i = 0; i < (((FD_SETSIZE) + ((NFDBITS) - 1)) / (NFDBITS)); i++)
 	a->fds_bits[i] = a->fds_bits[i] | b->fds_bits[i];
     return (a);
 }
@@ -77,7 +81,7 @@ fd_set
 {
     register int    i;
 
-    for (i = 0; i < howmany(FD_SETSIZE, NFDBITS); i++)
+    for (i = 0; i < (((FD_SETSIZE) + ((NFDBITS) - 1)) / (NFDBITS)); i++)
 	a->fds_bits[i] = a->fds_bits[i] & b->fds_bits[i];
     return (a);
 }
@@ -92,7 +96,7 @@ fd_set
 {
     register int    i;
 
-    for (i = 0; i < howmany(FD_SETSIZE, NFDBITS); i++)
+    for (i = 0; i < (((FD_SETSIZE) + ((NFDBITS) - 1)) / (NFDBITS)); i++)
 	a->fds_bits[i] = a->fds_bits[i] ^ b->fds_bits[i];
     return (a);
 }

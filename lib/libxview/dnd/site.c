@@ -7,6 +7,7 @@
  * Adapted to the CMake build system by Tomaz Stih
  *
  */
+#include <string.h>
 #include <xview_private/site_.h>
 #include <xview_private/xv_.h>
 #include <xview_private/xv_list_.h>
@@ -244,7 +245,7 @@ DndDropAreaOps(site, mode, area)
           /* (rectNode->rect) is of the wrong type. */
           memmove(rect, &(rectNode->rect),  sizeof(Rect));
 #else
-	  bcopy(rectNode->rect, rect, sizeof(Rect));
+          memcpy(rect, &rectNode->rect, sizeof(Rect));
 #endif /* SVR4 */
 
 	  return((Xv_opaque)rect);

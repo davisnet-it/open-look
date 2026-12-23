@@ -30,7 +30,7 @@ struct cg2pr {
 	int gbufflag;			/* gbuffer flag */
 	int ioctl_fd;			/* the fd to talk to the driver with */
 	int ncmd;			/* length of cmdver array */
-	u_char *cmdver;			/* version #'s for each command */
+	unsigned char *cmdver;			/* version #'s for each command */
 
 	int flags;		/* misc options */
 #define	CG2D_STDRES	1	/* standard (1152 x 900) resolution */

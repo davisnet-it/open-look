@@ -48,7 +48,7 @@ ntfy_end_critical()
 
 pkg_private char *
 ntfy_malloc(size)
-    u_int           size;
+    unsigned int           size;
 {
     char           *ptr;
 

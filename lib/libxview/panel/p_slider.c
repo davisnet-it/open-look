@@ -52,7 +52,7 @@ typedef struct {	/* data for a slider */
     int             apparent;	/* # of pixels the slider box is to the right of
 				 * or below the start of the slider bar during
 				 * a drag-slider-box operation. */
-    u_int           flags;
+    unsigned int           flags;
     int		    jump_delta;	/* # of client units to move on JUMP keyboard
 				 * commands */
     struct timeval  last_click_time;	/* time of last SELECT-up event */

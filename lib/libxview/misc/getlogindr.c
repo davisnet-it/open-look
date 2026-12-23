@@ -10,6 +10,7 @@
 #include <xview_private/getlogindr_.h>
 #include <xview_private/gettext_.h>
 #include <stdio.h>
+#include <unistd.h>
 #include <pwd.h>
 #include <xview_private/i18n_impl.h>
 #include <xview/xv_error.h>

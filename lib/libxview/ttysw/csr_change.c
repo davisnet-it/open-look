@@ -78,7 +78,7 @@ static int      boldstyle, inverse_mode, underline_mode;
 
 extern struct timeval ttysw_bell_tv;	/* initialized to 1/10 second */
 
-static u_short  ttysw_gray17_data[16] = {	/* really 16-2/3	 */
+static unsigned short  ttysw_gray17_data[16] = {	/* really 16-2/3	 */
     0x8208, 0x2082, 0x0410, 0x1041, 0x4104, 0x0820, 0x8208, 0x2082,
     0x0410, 0x1041, 0x4104, 0x0820, 0x8208, 0x2082, 0x0410, 0x1041
 };

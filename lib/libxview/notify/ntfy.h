@@ -88,7 +88,7 @@ typedef struct	ntfy_client {
 					/* Hint when searching conditions */
 	Notify_value (*prioritizer)();	/* Function to call to do notification
 					   prioritization (defaults if null) */
-	u_int	flags;			/* Per client boolean state */
+	unsigned int	flags;			/* Per client boolean state */
 #define	NCLT_EVENT_PROCESSING	0x01	/* Dispatcher in process of notifying
 					   client of client event */
 } NTFY_CLIENT;
@@ -136,7 +136,7 @@ typedef struct ntfy_condition {
 #if defined(__alpha) || defined(__x86_64__) || defined(__ia64__) || defined(_XV_API_BROKEN_64BIT) || defined(__amd64__)
 		unsigned long an_u_int;
 #else
-		u_int	an_u_int;	/* Generic unsigned int used for
+		unsigned int	an_u_int;	/* Generic unsigned int used for
 					   instance matching */
 #endif
 		Notify_event event;	/* NTFY_*_EVENT */

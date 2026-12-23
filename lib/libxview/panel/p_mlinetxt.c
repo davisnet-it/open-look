@@ -142,7 +142,7 @@ panel_mltxt_init(panel_public, item_public, avlist)
     dp->stored_length_wc = 0;
     dp->terminators = (wchar_t *) _xv_mbstowcsdup("\n\r\t");
 #else
-    dp->terminators = (char *) panel_strsave((u_char *) "\n\r\t");
+    dp->terminators = (char *) panel_strsave((unsigned char *) "\n\r\t");
 #endif /* OW_I18N */
     dp->textsw = xv_create(panel_public, TEXTSW,
 	TEXTSW_DISABLE_CD, TRUE,
@@ -279,7 +279,7 @@ panel_mltxt_set_avlist(item_public, avlist)
 	  case PANEL_NOTIFY_STRING:
 	    if (dp->terminators)
 		free(dp->terminators);
-	    dp->terminators = (char *) panel_strsave((u_char *) avlist[1]);
+	    dp->terminators = (char *) panel_strsave((unsigned char *) avlist[1]);
 	    break;
 #endif /* OW_I18N */
 
@@ -319,7 +319,7 @@ panel_mltxt_set_avlist(item_public, avlist)
 	  case PANEL_VALUE_WCS:
 	    if (dp->value)
 		xv_free(dp->value);
-	    dp->value = (wchar_t *) panel_strsave_wc((u_char *) avlist[1]);
+	    dp->value = (wchar_t *) panel_strsave_wc((unsigned char *) avlist[1]);
 	    dp->value_size = wslen(dp->value) + 1;
 	    if ( dp->read_only )
 		xv_set ( dp->textsw, TEXTSW_READ_ONLY, FALSE, NULL );
@@ -334,7 +334,7 @@ panel_mltxt_set_avlist(item_public, avlist)
 	  case PANEL_VALUE:
 	    if (dp->value)
 		free((char *) dp->value);
-	    dp->value = (char *) panel_strsave((u_char *) avlist[1]);
+	    dp->value = (char *) panel_strsave((unsigned char *) avlist[1]);
 	    dp->value_size = strlen(dp->value) + 1;
 
 	    /* 

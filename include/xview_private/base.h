@@ -73,7 +73,7 @@
  * the macro SUNOS41. This has to be fixed later to accomodate non-SUNOS41 and
  * non-SVR4 systems.
  */
-#if !defined(SUNOS41) && !defined(__linux__)
+#if !defined(SUNOS41) && !defined(__linux__) && !defined(__FreeBSD__) && !defined(__FreeBSD__)
 #define XV_OS_SVR4
 #define XV_USE_TTCOMPAT
 #define SYSV_WAIT 

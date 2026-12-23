@@ -7,6 +7,7 @@
  * Adapted to the CMake build system by Tomaz Stih
  *
  */
+#include <errno.h>
 #include <xview_private/txt_filter_.h>
 #include <xview_private/ev_edit_.h>
 #include <xview_private/ev_display_.h>
@@ -25,7 +26,11 @@
 #ifdef SVR4
 #include <dirent.h>
 #else
+#ifdef __FreeBSD__
+#include <dirent.h>
+#else
 #include <sys/dir.h>
+#endif
 #endif /* SVR4 */
 #include <xview_private/primal.h>
 #include <xview_private/ev_impl.h>
@@ -83,7 +88,6 @@ static int start_filter(char *filter_argv[], int *filter_input, int *filter_outp
 static short unsigned type_for_filter_rec(struct filter_rec *rec);
 static int event_code_for_filter_rec(struct filter_rec *rec);
 
-extern int      errno;
 
 /*
  * WARNING: this is a hack to force the variable to be in memory. this var

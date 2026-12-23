@@ -15,15 +15,15 @@ typedef struct text_obj {
 
 typedef struct text_ops {
 	text_obj *(*create)();
-	u_int	  (*commit)();
+	unsigned int	  (*commit)();
 	text_obj *(*destroy)();
-	u_int	  (*sizeof_entity)();
-	u_int	  (*get_length)();
-	u_int	  (*get_position)();
-	u_int	  (*set_position)();
-	u_int	  (*read)();
-	u_int	  (*replace)();
-	u_int	  (*edit)();
+	unsigned int	  (*sizeof_entity)();
+	unsigned int	  (*get_length)();
+	unsigned int	  (*get_position)();
+	unsigned int	  (*set_position)();
+	unsigned int	  (*read)();
+	unsigned int	  (*replace)();
+	unsigned int	  (*edit)();
 }  text_ops;
 
 #define TXT_BKCHAR	0

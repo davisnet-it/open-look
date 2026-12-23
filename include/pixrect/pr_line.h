@@ -11,8 +11,8 @@
 #ifndef pr_line_h_DEFINED
 #define pr_line_h_DEFINED 
 
-#define POLY_CLOSE	((u_char *) 1)	
-#define POLY_DONTCLOSE	((u_char *) 0)
+#define POLY_CLOSE	((unsigned char *) 1)
+#define POLY_DONTCLOSE	((unsigned char *) 0)
 
 extern short pr_tex_dotted[]; 
 extern short pr_tex_dashed[]; 

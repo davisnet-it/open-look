@@ -100,9 +100,7 @@ xv_filter_comments_stream_get_pos(in)
 }
 
 static int
-xv_filter_comments_stream_ungetc(c, in)
-    char            c;
-    STREAM         *in;
+xv_filter_comments_stream_ungetc(char c, STREAM  *in)
 {
     GetFCSData;
     data->backup = c;

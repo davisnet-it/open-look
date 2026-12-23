@@ -24,7 +24,7 @@
 #include <xview_private/primal.h>
 #include <xview_private/ev_impl.h>
 #include <xview_private/txt_18impl.h>
-#if defined SVR4 || defined __linux__
+#if defined SVR4 || defined __linux__ || defined __FreeBSD__
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
@@ -32,7 +32,7 @@
 
 static int textsw_string_append(string_t *ptr_to_string, CHAR *buffer, int buffer_length);
 static int textsw_string_min_free(register string_t *ptr_to_string, int min_free_desired);
-#ifdef __linux__
+#if defined(__linux__) || defined(__FreeBSD__)
 static int textsw_printf(string_t *ptr_to_string, char *fmt, ...);
 #else 
 #ifndef SVR4
@@ -45,7 +45,7 @@ static void textsw_record_buf(register string_t *again, CHAR *buffer, int buffer
 #ifdef OW_I18N 
 static int my_wstoi(CHAR *num_string);
 #endif 
-#ifdef __linux__
+#if defined(__linux__) || defined(__FreeBSD__)
 static int textsw_scanf(string_t *ptr_to_string, char *fmt, ...);
 #else 
 static int textsw_scanf(string_t *ptr_to_string, char *fmt, ...);
@@ -205,7 +205,7 @@ textsw_string_min_free(ptr_to_string, min_free_desired)
  * Recording routines
  */
 
-#ifdef __linux__
+#if defined(__linux__) || defined(__FreeBSD__)
 /* The textsw_printf as written created a FILE struct, and called
  * _doprnt() to format the text to an XView internal buffer. If I
  * understand this correctly, it's just a replacement for vsprintf.
@@ -684,7 +684,7 @@ textsw_record_trash_insert(textsw)
  * Replaying routines
  */
 
-#ifdef __linux__
+#if defined(__linux__) || defined(__FreeBSD__)
 /* The textsw_scanf as written created a FILE struct, and called
  * _doscan() to do the scanning on the instring.
  * This depends heavily on the internal structure of FILE, and is not
@@ -1319,7 +1319,7 @@ textsw_do_again(view, x, y)
 		CHECK_ERROR(buffer_length <= 0);
 		textsw_find_pattern_and_normalize(
 					 view, x, y, &first, &last_plus_one,
-				      buffer, (u_int) buffer_length, flags);
+				      buffer, (unsigned int) buffer_length, flags);
 		CHECK_ERROR(first == ES_CANNOT_SET);
 		/*
 		 * Find out what the selection looks like now

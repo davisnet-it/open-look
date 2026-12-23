@@ -23,12 +23,12 @@
 #include <sys/time.h>
 #include <sys/resource.h>
 #include <xview/base.h>
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__FreeBSD__)
 # ifdef SYSV_WAIT
 #  include <sys/rusage.h>
 # endif 
 #endif
-#if defined(__linux__)
+#if defined(__linux__) || defined(__FreeBSD__)
 # include <ucontext.h>
 #elif defined(SYSV_UCONTEXT)
 # include <sys/ucontext.h>
@@ -230,9 +230,14 @@ extern	struct itimerval NOTIFY_NO_ITIMER;	/* {{0,0},{0,0}} */
 EXTERN_FUNCTION (Notify_value   notify_default_wait3, (Notify_client nclient, int pid, int  *status, struct rusage *rusage));
 #define notify_default_waitpid notify_default_wait3
 #else
-EXTERN_FUNCTION (Notify_value 	notify_default_wait3, (Notify_client nclient, int pid, union wait *status, struct rusage *rusage));
-#endif 
-
+#ifdef __FreeBSD__
+EXTERN_FUNCTION (Notify_value notify_default_wait3,
+    (Notify_client nclient, int pid, int *status, struct rusage *rusage));
+#else
+EXTERN_FUNCTION (Notify_value notify_default_wait3,
+    (Notify_client nclient, int pid, union wait *status, struct rusage *rusage));
+#endif
+#endif
 EXTERN_FUNCTION (Notify_error 	notify_dispatch, (void));
 EXTERN_FUNCTION (Notify_error	notify_do_dispatch, (void));
 EXTERN_FUNCTION (Notify_error 	notify_itimer_value, (Notify_client nclient, int which, struct itimerval *value));
@@ -282,7 +287,7 @@ EXTERN_FUNCTION (Notify_func 	notify_get_prioritizer_func, (Notify_client nclien
 EXTERN_FUNCTION (Notify_func 	notify_get_scheduler_func, (void));
 EXTERN_FUNCTION (int 		notify_get_signal_code, (void));
 
-#if defined(SYSV_UCONTEXT) || defined(__linux__)
+#if defined(SYSV_UCONTEXT) || defined(__linux__) || defined(__FreeBSD__)
 EXTERN_FUNCTION (ucontext_t *notify_get_signal_context, (void));
 #else
 EXTERN_FUNCTION (struct sigcontext *notify_get_signal_context, (void));
@@ -316,7 +321,7 @@ EXTERN_FUNCTION (Notify_value 	notify_next_signal_func, (Notify_client nclient, 
 EXTERN_FUNCTION (Notify_value 	notify_next_wait3_func, (Notify_client nclient, int pid, int  *status, struct rusage *rusage));
 #define notify_next_waitpid_func notify_next_wait3_func
 #else
-EXTERN_FUNCTION (Notify_value 	notify_next_wait3_func, (Notify_client nclient, int pid, union wait *status, struct rusage *rusage));
+EXTERN_FUNCTION (Notify_value 	notify_next_wait3_func, (Notify_client nclient, int pid, int *status, struct rusage *rusage));
 #endif 
 
 EXTERN_FUNCTION (Notify_value	notify_nop, (void));

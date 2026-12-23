@@ -52,7 +52,7 @@ attr_copy_valist(dest, valist)
     register va_list valist;
 {
     register Attr_attribute attr;
-    register u_int  cardinality;
+    register unsigned int  cardinality;
 
     while (attr = (Attr_attribute) valist_get(valist)) {
 	cardinality = ATTR_CARDINALITY(attr);
@@ -86,10 +86,10 @@ attr_copy_valist(dest, valist)
 	    *dest++ = (caddr_t) attr;
 	    switch (ATTR_LIST_PTR_TYPE(attr)) {
 	      case ATTR_LIST_IS_INLINE:{
-		    register u_int  count;
+		    register unsigned int  count;
 
 		    *dest = valist_get(valist);	/* copy the count */
-		    count = ((u_int) * dest++) * cardinality;
+		    count = ((unsigned int) * dest++) * cardinality;
 		    valist_copy_values(valist, dest, count);
 		    break;
 		}
@@ -166,11 +166,11 @@ valist_skip_value(attr, valist)
 	}
 	/* else fall through ... */
       case ATTR_NONE:{
-	    register u_int  count = ATTR_CARDINALITY(attr);
+	    register unsigned int  count = ATTR_CARDINALITY(attr);
 
 	    if (ATTR_LIST_TYPE(attr) == ATTR_COUNTED)
 		/* use the count */
-		count *= (u_int) valist_get(valist);
+		count *= (unsigned int) valist_get(valist);
 	    while (count--)
 		(void) valist_get(valist);
 	}
@@ -198,9 +198,9 @@ valist_count_recursive(valist, last_attr)
     register Attr_attribute last_attr;
 {
     register Attr_attribute attr;
-    register u_int  count = 0;
-    register u_int  num;
-    register u_int  cardinality;
+    register unsigned int  count = 0;
+    register unsigned int  num;
+    register unsigned int  cardinality;
 
     while (attr = (Attr_attribute) valist_get(valist)) {
 	count++;		/* count the attribute */
@@ -237,7 +237,7 @@ valist_count_recursive(valist, last_attr)
 	      case ATTR_LIST_IS_INLINE:{
 		    va_list         orig_list = valist;
 
-		    num = ((u_int) (valist_get(valist))) * cardinality + 1;
+		    num = ((unsigned int) (valist_get(valist))) * cardinality + 1;
 		    count += num;
 		    valist = valist_skip_value(attr, orig_list);
 		    break;

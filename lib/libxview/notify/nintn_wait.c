@@ -17,7 +17,11 @@ notify_next_wait3_func(nclient, pid, status, rusage)
     Notify_client   nclient;
     int             pid;
 #if !defined(SVR4) && !defined(linux)
+#ifdef __FreeBSD__
+    int            *status;
+#else
     union wait     *status;
+#endif
 #else /* SVR4 */
     int *status;
 #endif /* SVR4 */

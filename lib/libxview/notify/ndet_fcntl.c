@@ -18,12 +18,12 @@
 #ifdef SVR4
 #include <sys/file.h>
 #endif /* SVR4 */
-#ifdef __linux__
+#if defined(__linux__) || defined(__FreeBSD__)
 #include <stdarg.h>
 #endif
 
 int
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__FreeBSD__)
 #ifdef SVR4
 xv_fcntl(fd, cmd, arg)
 #else
@@ -33,7 +33,7 @@ fcntl(fd, cmd, arg)
 {
     fd_set          bit;
     int             res;
-#else /* __linux__ */
+#else /* Linux / FreeBSD */
 /* fcntl() is declared using variable args in linux */
 fcntl(int fd, int cmd, ...) {
     fd_set          bit;
@@ -44,7 +44,7 @@ fcntl(int fd, int cmd, ...) {
     va_start(args, cmd);
     arg = va_arg(args, Attr_attribute);
     va_end(args);
-#endif /* __linux__ */
+#endif /* Linux / FreeBSD */
 
     /* Set fd bit */
     FD_ZERO(&bit);
@@ -92,7 +92,7 @@ fcntl(int fd, int cmd, ...) {
 	/* Make sure that are catching async related signals now */
 	if (ntfy_fd_anyset(&ndet_fasync_mask)) {
 	    ndet_enable_sig(SIGIO);
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__FreeBSD__)
 	    ndet_enable_sig(SIGURG);
 #endif
 	}

@@ -235,18 +235,18 @@ text_init(panel_public, item_public, avlist)
 #endif /*OW_I18N*/
 
 #ifdef OW_I18N
-    dp->undo_buffer_wc = (wchar_t *) xv_calloc(1, (u_int) (dp->stored_length + 1)*sizeof(wchar_t));
+    dp->undo_buffer_wc = (wchar_t *) xv_calloc(1, (unsigned int) (dp->stored_length + 1)*sizeof(wchar_t));
 #else
-    dp->undo_buffer = (char *) xv_calloc(1, (u_int) (dp->stored_length + 1));
+    dp->undo_buffer = (char *) xv_calloc(1, (unsigned int) (dp->stored_length + 1));
 #endif /*OW_I18N*/
 
     dp->undo_direction = INVALID;
 
 #ifdef OW_I18N
-    dp->value_wc = (wchar_t *) xv_calloc(1, (u_int) (dp->stored_length + 1)*sizeof (wchar_t));
+    dp->value_wc = (wchar_t *) xv_calloc(1, (unsigned int) (dp->stored_length + 1)*sizeof (wchar_t));
     if (!dp->undo_buffer_wc || !dp->value_wc)
 #else
-    dp->value = (char *) xv_calloc(1, (u_int) (dp->stored_length + 1));
+    dp->value = (char *) xv_calloc(1, (unsigned int) (dp->stored_length + 1));
     if (!dp->undo_buffer || !dp->value)
 #endif /*OW_I18N*/
 	return XV_ERROR;
@@ -456,39 +456,40 @@ text_set_avlist(item_public, avlist)
 	    dp->flags &= ~STORED_LENGTH_WC;
 	    dp->stored_length = (int) avlist[1];
 	    dp->undo_buffer_wc = (wchar_t *) realloc(dp->undo_buffer_wc,
-		(u_int) (dp->stored_length + 1)*sizeof(wchar_t));
+		(unsigned int) (dp->stored_length + 1)*sizeof(wchar_t));
 	    dp->value_wc = (wchar_t *) realloc(dp->value_wc,
-		(u_int) (dp->stored_length + 1)*sizeof(wchar_t));
+		(unsigned int) (dp->stored_length + 1)*sizeof(wchar_t));
 	    break;
 
 	  case PANEL_VALUE_STORED_LENGTH_WCS:
 	    dp->flags |= STORED_LENGTH_WC;
 	    dp->stored_length = (int) avlist[1];
 	    dp->undo_buffer_wc = (wchar_t *) realloc(dp->undo_buffer_wc,
-		(u_int) (dp->stored_length + 1)*sizeof(wchar_t));
+		(unsigned int) (dp->stored_length + 1)*sizeof(wchar_t));
 	    dp->value_wc = (wchar_t *) realloc(dp->value_wc,
-		(u_int) (dp->stored_length + 1)*sizeof(wchar_t));
+		(unsigned int) (dp->stored_length + 1)*sizeof(wchar_t));
 	    break;
-
 #else
-	  case PANEL_VALUE_STORED_LENGTH:
-	    dp->stored_length = (int) avlist[1];
-	    dp->undo_buffer = (char *) realloc(dp->undo_buffer,
-		(u_int) (dp->stored_length + 1));
-	    dp->value = (char *) realloc(dp->value,
-		(u_int) (dp->stored_length + 1));
+          case PANEL_VALUE_STORED_LENGTH:
+            dp->stored_length = (int) avlist[1];
+            dp->undo_buffer = (char *) realloc(dp->undo_buffer,
+                (unsigned int) (dp->stored_length + 1));
+            dp->value = (char *) realloc(dp->value,
+                (unsigned int) (dp->stored_length + 1));
+
             if (ol_utf8_enabled()) {
                 dp->value[dp->stored_length] = 0;
                 dp->value[ol_utf8_prefix(dp->value, strlen(dp->value))] = 0;
                 dp->undo_direction = INVALID;
             }
-	    if(dp->display_length >= dp->stored_length) {
-	        no_buttons = TRUE;
-		value_rect_changed = TRUE;
-	    }
-	    else
-	        no_buttons = FALSE;
-	    break;
+
+            if(dp->display_length >= dp->stored_length) {
+                no_buttons = TRUE;
+                value_rect_changed = TRUE;
+            }
+            else
+                no_buttons = FALSE;
+            break;
 
 #endif /*OW_I18N*/
 
@@ -1090,7 +1091,7 @@ text_begin_preview(item_public, event)
     Event          *event;
 {
     Xv_Cursor	    accept_cursor;
-    u_char          adjust_right;
+    unsigned char          adjust_right;
     int		    caret_position;	/* index of character underneath
 					 * the cursor */
     Cursor_drag_type cursor_drag_type;	/* CURSOR_MOVE or CURSOR_DUPLICATE */
@@ -1109,7 +1110,7 @@ text_begin_preview(item_public, event)
     int             save_caret_offset;	/* caret doesn't move in secondary
 					 * selections */
     CHAR            save_char;
-    u_char          save_delete_pending;
+    unsigned char          save_delete_pending;
     int             sel_rank;	/* selection rank: PANEL_SEL_PRIMARY or
 				 * PANEL_SEL_SECONDARY */
     struct pr_size  size;
@@ -2289,7 +2290,7 @@ char_position(caret_offset, font, str, balance_beam)
     for (i = 0; x_new <= caret_offset && str[i]; i++) {
 	x = x_new;
 	if (x_font_info->per_char)  {
-	    x_new += x_font_info->per_char[(u_char)str[i] -
+	    x_new += x_font_info->per_char[(unsigned char)str[i] -
 	    x_font_info->min_char_or_byte2].width;
 	} else
 	    x_new += x_font_info->min_bounds.width;
@@ -2763,9 +2764,9 @@ panel_find_word(dp, first, last)
 	/* Find beginning of word */
 	index = *first;
 	while ((index > dp->first_char) &&
-	       !delim_table[(u_char)dp->value[index]])
+	       !delim_table[(unsigned char)dp->value[index]])
 	    index--;
-	if ((index != *first) && delim_table[(u_char)dp->value[index]])
+	if ((index != *first) && delim_table[(unsigned char)dp->value[index]])
 	    index++;		/* don't include word delimiter */
 	*first = index;
 
@@ -2775,9 +2776,9 @@ panel_find_word(dp, first, last)
 	 */
 	index = *last;
 	while ((index < dp->last_char) &&
-	       !delim_table[(u_char)dp->value[index]])
+	       !delim_table[(unsigned char)dp->value[index]])
 	    index++;
-	if ((index != *last) && delim_table[(u_char)dp->value[index]])
+	if ((index != *last) && delim_table[(unsigned char)dp->value[index]])
 	    index--;		/* don't include word delimiter */
 	*last = index;
 #endif /* OW_I18N */
@@ -2934,7 +2935,7 @@ panel_select_line(ip, event, rank)
 	x = 0;
 	for (i = dp->last_char; (i >= 0) && (x < max_caret); i--)  {
 		if (x_font_info->per_char)  {
-		    x += x_font_info->per_char[(u_char)dp->value[i] -
+		    x += x_font_info->per_char[(unsigned char)dp->value[i] -
 		        x_font_info->min_char_or_byte2].width;
 		} else
 		    x += x_font_info->min_bounds.width;
@@ -4798,7 +4799,7 @@ error:
 #ifdef OW_I18N
 	    else if (!panel_printable_char(sel_string[i])) {
 #else
-	    else if (!panel_printable_char((u_char) sel_string[i])) {
+	    else if (!panel_printable_char((unsigned char) sel_string[i])) {
 #endif
 		break;
 	    }
@@ -5062,8 +5063,8 @@ error:
 	    }
 	}
 #else
-	for (i = insert_pos - 1; i >= 0 && delim_table[(u_char)sp[i]]; i--);
-	for (; i >= 0 && !delim_table[(u_char)sp[i]]; i--);
+	for (i = insert_pos - 1; i >= 0 && delim_table[(unsigned char)sp[i]]; i--);
+	for (; i >= 0 && !delim_table[(unsigned char)sp[i]]; i--);
 #endif /* OW_I18N */
 	if (i < 0)
 	    i = 0;
@@ -5105,9 +5106,9 @@ error:
 	}
 #else
 	    for (i = insert_pos;
-		 i < orig_len && delim_table[(u_char)sp[i]];
+		 i < orig_len && delim_table[(unsigned char)sp[i]];
 		 i++);
-	    for (; i < orig_len && !delim_table[(u_char)sp[i]]; i++);
+	    for (; i < orig_len && !delim_table[(unsigned char)sp[i]]; i++);
 #endif /* OW_I18N */
 	    caret_shift = i - insert_pos;
 	    if (i > dp->last_char)
@@ -5138,9 +5139,9 @@ error:
 	    
 #else
 	    for (i = insert_pos;
-		 i < orig_len && !delim_table[(u_char)sp[i]];
+		 i < orig_len && !delim_table[(unsigned char)sp[i]];
 		 i++);
-	    for (; i < orig_len && delim_table[(u_char)sp[i]]; i++);
+	    for (; i < orig_len && delim_table[(unsigned char)sp[i]]; i++);
 #endif /* OW_I18N */
 	    caret_shift = i - insert_pos;
 	    if (i > dp->last_char)
@@ -5437,7 +5438,7 @@ wc_printable:
 		PANEL_END_EACH_PAINT_WINDOW
 #else
 		if (x_font_info->per_char)  {
-		    pc_adv_x = x_font_info->per_char[(u_char) sp[insert_pos] -
+		    pc_adv_x = x_font_info->per_char[(unsigned char) sp[insert_pos] -
 			x_font_info->min_char_or_byte2].width;
 		} else
 		    pc_adv_x = x_font_info->min_bounds.width;
@@ -5574,7 +5575,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
 		    max_width -= dp->scroll_btn_width;
 		for (i = dp->caret_position; x < max_width; i--)  {
 		    if (x_font_info->per_char)  {
-		        x += x_font_info->per_char[(u_char)dp->value[i] -
+		        x += x_font_info->per_char[(unsigned char)dp->value[i] -
 			    x_font_info->min_char_or_byte2].width;
 		    } else
 		        x += x_font_info->min_bounds.width;
@@ -5625,7 +5626,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
 				&dp->value_wc[dp->last_char--], 1);
 #else
 		if (x_font_info->per_char)  {
-		    x += x_font_info->per_char[(u_char)dp->value[dp->last_char--]
+		    x += x_font_info->per_char[(unsigned char)dp->value[dp->last_char--]
 			- x_font_info->min_char_or_byte2].width;
 		} else
 		    x += x_font_info->min_bounds.width;
@@ -5675,7 +5676,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
                 if (x_font_info->per_char)
                 {
                   x +=
-                    x_font_info->per_char[(u_char)dp->value[cpos]
+                    x_font_info->per_char[(unsigned char)dp->value[cpos]
                     - x_font_info->min_char_or_byte2].width;
                 }
                 else
@@ -5711,7 +5712,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
                     if (x_font_info->per_char)
                     {
                       y +=
-			x_font_info->per_char[(u_char)dp->value[dp->first_char]
+			x_font_info->per_char[(unsigned char)dp->value[dp->first_char]
                         - x_font_info->min_char_or_byte2].width;
                     }
                     else
@@ -5737,7 +5738,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
                 if (x_font_info->per_char)
                 {
                   x -=
-		    x_font_info->per_char[(u_char)dp->value[dp->first_char]
+		    x_font_info->per_char[(unsigned char)dp->value[dp->first_char]
                     - x_font_info->min_char_or_byte2].width;
                 } else
                   x -= x_font_info->min_bounds.width;
@@ -5780,7 +5781,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
                 {
                   if (x_font_info->per_char)
                   {
-                    x += x_font_info->per_char[(u_char)dp->value[dp->last_char]
+                    x += x_font_info->per_char[(unsigned char)dp->value[dp->last_char]
                         - x_font_info->min_char_or_byte2].width;
                   }
                   else

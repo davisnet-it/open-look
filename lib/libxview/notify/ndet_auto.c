@@ -35,8 +35,8 @@ ndet_toggle_auto(old_bits, sig)
     sigset_t        *old_bits;
     register int    sig;
 {
-    u_int           old_bit = sigismember( old_bits, sig );
-    u_int           new_bit = sigismember( &ndet_sigs_auto, sig );
+    unsigned int           old_bit = sigismember( old_bits, sig );
+    unsigned int           new_bit = sigismember( &ndet_sigs_auto, sig );
 
     if (old_bit && !new_bit)
 	/* Turn auto signal catcher off for sig */

@@ -20,7 +20,6 @@
 
 static Notify_error win_send(Notify_client client, register Event *event, Notify_event_type when, Notify_arg arg, Notify_copy copy_func, Notify_release release_func);
 
-extern int      errno;
 extern Event    xv_last_event;
 
 /*

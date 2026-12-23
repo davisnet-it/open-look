@@ -83,7 +83,6 @@ static int textsw_field_event(register Textsw_view_handle view, register Event *
 static int textsw_file_operation(register Textsw abstract, register Event *ie);
 static int textsw_erase_action(Textsw textsw, Event *ie);
 
-extern int      errno;
 
 Pkg_private Xv_Cursor move_cursor, dup_cursor;	/* laf */
 

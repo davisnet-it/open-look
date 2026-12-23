@@ -255,7 +255,7 @@ typedef struct {
 					 * of left arrow (which may be blank).
 					 * -1 = invalid. */
     int             caret_position;	/* caret's character position */
-    u_char   	    delete_pending;	/* primary selection is
+    unsigned char   	    delete_pending;	/* primary selection is
 					 * pending-delete */
     int             display_length;	/* in characters */
     int		    display_width;	/* in pixels */

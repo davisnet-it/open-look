@@ -37,7 +37,6 @@
  * Declare errno. Some BSD systems do not have errno declared in
  * <errno.h>
  */
-extern int errno;
 
 #define	ERROR	-1
 

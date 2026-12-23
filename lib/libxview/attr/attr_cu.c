@@ -11,7 +11,7 @@
 #include <xview_private/attr_impl.h>
 #include <xview_private/attr_.h>
 
-static void attr_decode_cu(register u_int encoded_value, int *char_part, int *pixel_part);
+static void attr_decode_cu(register unsigned int encoded_value, int *char_part, int *pixel_part);
 static Attr_avlist attr_rc_unit_to_pixel(Attr_base_type base_type, register Attr_avlist avlist, int col_width, int row_height, int left_margin, int top_margin, int col_gap, int row_gap);
 
 /*
@@ -20,7 +20,7 @@ static Attr_avlist attr_rc_unit_to_pixel(Attr_base_type base_type, register Attr
  */
 static void
 attr_decode_cu(encoded_value, char_part, pixel_part)
-    register u_int  encoded_value;
+    register unsigned int  encoded_value;
     int            *char_part;
     int            *pixel_part;
 {
@@ -42,7 +42,7 @@ attr_decode_cu(encoded_value, char_part, pixel_part)
 #undef	attr_cu_to_y
 int
 attr_cu_to_y(encoded_value, font, top_margin, row_gap)
-    u_int           encoded_value;
+    unsigned int           encoded_value;
     Xv_font	    font;
     int             top_margin;
     int             row_gap;
@@ -54,7 +54,7 @@ attr_cu_to_y(encoded_value, font, top_margin, row_gap)
 
 int
 attr_rc_unit_to_y(encoded_value, row_height, top_margin, row_gap)
-    u_int           encoded_value;
+    unsigned int           encoded_value;
     int             row_height;
     int             top_margin;
     int             row_gap;
@@ -85,7 +85,7 @@ attr_rc_unit_to_y(encoded_value, row_height, top_margin, row_gap)
 #undef	attr_cu_to_x
 int
 attr_cu_to_x(encoded_value, font, left_margin)
-    u_int           encoded_value;
+    unsigned int           encoded_value;
     Xv_font	    font;
     int             left_margin;
 {
@@ -97,7 +97,7 @@ attr_cu_to_x(encoded_value, font, left_margin)
 
 int
 attr_rc_unit_to_x(encoded_value, col_width, left_margin, col_gap)
-    u_int           encoded_value;
+    unsigned int           encoded_value;
     int             col_width;
     int             left_margin, col_gap;
 {
@@ -140,7 +140,7 @@ attr_rc_unit_to_pixel(base_type, avlist, col_width, row_height,
 	/* and fall through ... */
       case ATTR_BASE_X:	/* single x-coordinate */
 	*avlist = (unsigned long)
-	    attr_rc_unit_to_x((u_int) * avlist, col_width, left_margin, col_gap);
+	    attr_rc_unit_to_x((unsigned int) * avlist, col_width, left_margin, col_gap);
 	avlist++;
 	break;
 
@@ -149,7 +149,7 @@ attr_rc_unit_to_pixel(base_type, avlist, col_width, row_height,
 	/* and fall through ... */
       case ATTR_BASE_Y:	/* single y-coordinate */
 	*avlist = (unsigned long)
-	    attr_rc_unit_to_y((u_int) * avlist, row_height, top_margin, row_gap);
+	    attr_rc_unit_to_y((unsigned int) * avlist, row_height, top_margin, row_gap);
 	avlist++;
 	break;
 
@@ -158,10 +158,10 @@ attr_rc_unit_to_pixel(base_type, avlist, col_width, row_height,
 	/* and fall through ... */
       case ATTR_BASE_XY:
 	*avlist = (unsigned long)
-	    attr_rc_unit_to_x((u_int) * avlist, col_width, left_margin, col_gap);
+	    attr_rc_unit_to_x((unsigned int) * avlist, col_width, left_margin, col_gap);
 	avlist++;
 	*avlist = (unsigned long)
-	    attr_rc_unit_to_y((u_int) * avlist, row_height, top_margin, row_gap);
+	    attr_rc_unit_to_y((unsigned int) * avlist, row_height, top_margin, row_gap);
 	avlist++;
 	break;
 

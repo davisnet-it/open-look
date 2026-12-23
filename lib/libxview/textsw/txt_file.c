@@ -37,7 +37,11 @@
 #include <fcntl.h>
 #endif
 #else
+#ifdef __FreeBSD__
+#include <dirent.h>
+#else
 #include <sys/dir.h>
+#endif
 #include <sys/file.h>
 #endif /* SVR4 */
 #include <sys/stat.h>
@@ -61,8 +65,12 @@
 /* martin.buck@bigfoot.com */
 #include <errno.h>
 #else
+#ifdef __FreeBSD__
+extern int errno;
+#else
 extern int      errno, sys_nerr;
 extern char    *sys_errlist[];
+#endif
 #endif
 
 static void textsw_make_temp_name(CHAR *in_here);

@@ -17,7 +17,11 @@ notify_default_wait3(client, pid, status, rusage)
     Notify_client   client;
     int             pid;
 #if !defined(SVR4) && !defined(linux)
+#ifdef __FreeBSD__
+    int            *status;
+#else
     union wait     *status;
+#endif
 #else /* SVR4 */
     int *status;
 #endif /* SVR4 */

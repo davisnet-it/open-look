@@ -435,7 +435,7 @@ ei_plain_text_lines_in_rect(eih, rect)
     return (result < 0 ? 0 : result);
 }
 
-static u_short  gray17_data[16] = {	/* really 16-2/3	 */
+static unsigned short  gray17_data[16] = {	/* really 16-2/3	 */
     0x8208, 0x2082, 0x0410, 0x1041, 0x4104, 0x0820, 0x8208, 0x2082,
     0x0410, 0x1041, 0x4104, 0x0820, 0x8208, 0x2082, 0x0410, 0x1041
 };

@@ -13,7 +13,9 @@
 #include <errno.h>
 #ifndef FILE
 #if !defined(SVR4) && !defined(__linux__)
+#ifndef __FreeBSD__
 #undef NULL
+#endif
 #endif /* SVR4 */
 #include <stdio.h>
 #endif /* FILE */
@@ -104,7 +106,7 @@ typedef struct {
     long		offset;
     Atom		property;/* Property returned after XConvertSelection*/
 } Seln_agent_getprop;
-#define	SELN_RANKS	((u_int)SELN_UNSPECIFIED)
+#define	SELN_RANKS	((unsigned int)SELN_UNSPECIFIED)
 
 typedef struct {
     Atom	length;

@@ -79,7 +79,7 @@ execCommand(winInfo,cmd)
 	return 1;
     } else if (pid == 0) {
 	/* child */
-	setpgrp();
+	setpgid(0, 0);
 	execve(args[0], args, env);
 	perror("olwm: exec");
 	exit(1);
@@ -322,7 +322,7 @@ PshFunc(dpy, winInfo, menuInfo, idx)
 		perror("olwm: dup");
 		_exit(1);
 	}
-	setpgrp();
+	setpgid(0, 0);
 	execve( commArgv[0], commArgv, env );
 	fprintf( stderr, GetString("olwm: psh error: %d\n"), errno );
 	_exit(1);

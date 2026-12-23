@@ -7,6 +7,11 @@
  * Adapted to the CMake build system by Tomaz Stih
  *
  */
+#include <sys/param.h>
+
+#ifndef howmany
+#define (((x) + ((y) - 1)) / (y)) (((x) + ((y) - 1)) / (y))
+#endif
 #include <xview_private/ndis_d_pri_.h>
 #include <xview_private/ndis.h>
 #include <signal.h>
@@ -111,7 +116,7 @@ ndis_send_ascending_fd(nclient, nbits, bits_ptr, func)
     unsigned long   byte;
 
     /* Send fd (by ascending numbers) */
-    for (i = 0; i < howmany(nbits, NFDBITS); i++)
+    for (i = 0; i < (((nbits) + ((NFDBITS) - 1)) / (NFDBITS)); i++)
 	if (bits_ptr->fds_bits[i])
 	    /* For each fd_mask set in bits_ptr, mask off all but  */
 	    /* one byte and see if anything is set.                */

@@ -31,7 +31,7 @@ struct gp1pr {
     int			gbufflag;	/* gbuffer flag */
     int			ioctl_fd;	/* the fd to talk to the driver with */
     int			ncmd;		/* length of cmdver array */
-    u_char		*cmdver;	/* version #'s for each command */
+    unsigned char		*cmdver;	/* version #'s for each command */
     int			flags;		/* misc options */
     int			linebytes;	/* bytes per line (pixel mode) */
     int			fbtype;		/* which cg is bound */
@@ -80,10 +80,10 @@ struct gp1pr {
 }
 
 struct gp1_version {
-    u_char majrel;
-    u_char minrel;
-    u_char serialnum;
-    u_char flags;
+    unsigned char majrel;
+    unsigned char minrel;
+    unsigned char serialnum;
+    unsigned char flags;
 };
 
 Pixrect *gp1_make();

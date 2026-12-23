@@ -39,7 +39,11 @@
 #include <dirent.h>
 #include <string.h>
 #else
+#ifdef __FreeBSD__
+#include <dirent.h>
+#else
 #include <sys/dir.h>
+#endif
 #endif /* SVR4 */
 #include <pixrect/pixfont.h>
 #include <xview/window.h>

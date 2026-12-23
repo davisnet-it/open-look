@@ -38,12 +38,12 @@
  * finally disable the chip.
  */
 struct memropc {
-	u_short	mrc_dest;		/* destination register */
-	u_short	mrc_source1;		/* source1 register (right) */
-	u_short	mrc_source2;		/* source2 register (left) */
-	u_short	mrc_pattern;		/* pattern register */
-	u_short	mrc_mask1;		/* mask1 register */
-	u_short mrc_mask2;		/* mask2 register */
+	unsigned short	mrc_dest;		/* destination register */
+	unsigned short	mrc_source1;		/* source1 register (right) */
+	unsigned short	mrc_source2;		/* source2 register (left) */
+	unsigned short	mrc_pattern;		/* pattern register */
+	unsigned short	mrc_mask1;		/* mask1 register */
+	unsigned short mrc_mask2;		/* mask2 register */
 	short	mrc_shift;		/* bit 0..3 shift count for source */
 					/* bit 8    sourceload bit */
 	short	mrc_op;			/* function */

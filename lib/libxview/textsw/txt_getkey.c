@@ -29,7 +29,6 @@
 
 static void textsw_do_get(register Textsw_view_handle view, int local_operands);
 
-extern int      errno;
 
 Pkg_private void
 textsw_begin_get(view)

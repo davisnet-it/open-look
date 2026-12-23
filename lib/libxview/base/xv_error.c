@@ -23,9 +23,12 @@
 #include <string.h>
 #else
 /* Unix system error variables */
+#ifndef __FreeBSD__
+#ifndef __FreeBSD__
 extern int      sys_nerr;
 extern char    *sys_errlist[];
-extern int      errno;
+#endif
+#endif
 #endif
 
 #ifndef __linux__
@@ -126,11 +129,13 @@ xv_error_format(object, avlist)
 	    sprintf(layer_msg, XV_MSG("unix error %d"), 
 		(int) errno);
 #else
+#ifndef __FreeBSD__
 	if ((int) errno < sys_nerr)
 	    sprintf(layer_msg, "%s", sys_errlist[(int) errno]);
 	else
 	    sprintf(layer_msg, XV_MSG("unix error %d"), 
 		(int) errno);
+#endif
 #endif
 	break;
       case ERROR_SERVER:

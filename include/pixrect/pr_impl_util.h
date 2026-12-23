@@ -127,6 +127,6 @@ typedef	int	LOOP_T;
 
 /* misc. data types */
 typedef	short	MPR_T;		/* type used for memory pixrect data */
-typedef	u_short	UMPR_T;		/* unsigned equivalent of MPR_T */
+typedef	unsigned short	UMPR_T;		/* unsigned equivalent of MPR_T */
 
 #endif /* 	pr_impl_util_DEFINED */
