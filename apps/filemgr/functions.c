@@ -2998,9 +2998,9 @@ set_default(def)    /* Nothing or obsolete; set defaults... */
 int def ;
 {
   register int i ;
-  static u_char r[3] = { 171, 161, 214 } ;
-  static u_char g[3] = { 160, 214, 161 } ;
-  static u_char b[3] = { 255, 214, 205 } ;
+  static u_char r[3] = { 230, 161, 214 } ;
+  static u_char g[3] = { 232, 214, 161 } ;
+  static u_char b[3] = { 184, 214, 205 } ;
 
   switch (def)
     {

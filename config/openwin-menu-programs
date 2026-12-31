@@ -6,7 +6,7 @@
 
 "Programs" TITLE PIN
 
-"File Manager..."		exec $OPENWINHOME/bin/filemgr -C
+"File Manager..."		exec $OPENWINHOME/bin/filemgr -C -fn '-adobe-helvetica-medium-r-normal--12-*-*-*-*-*-iso8859-1'
 "MosaiX..."			exec "$OPENWINHOME/bin/mosaix"
 
 "Command Tool..." 		exec $OPENWINHOME/bin/cmdtool
