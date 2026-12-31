@@ -8,6 +8,9 @@
  *
  */
 #include <xview_private/sys_read_.h>
+#ifdef __FreeBSD__
+#include <unistd.h>
+#endif
 #ifndef SVR4
 #ifndef __linux__
 #ifdef __FreeBSD__
@@ -25,17 +28,16 @@
 
 extern ssize_t __read(int fd, void *buf, size_t count);
 
-pkg_private int
-notify_read(fd, buf, nbytes)
-    int             fd;
-    char           *buf;
-    int             nbytes;
+pkg_private ssize_t
+notify_read(int fd, void *buf, size_t nbytes)
 {
-#ifndef __linux__
+#if defined(__FreeBSD__)
+    return (ssize_t)__syscall((quad_t)SYS_read, fd, buf, nbytes);
+#elif !defined(__linux__)
     return (syscall(SYS_read, fd, buf, nbytes));
 #else
 #ifdef __GLIBC__
-    return (__read(fd, buf, (off_t)nbytes));
+    return (__read(fd, buf, nbytes));
 #else
     return (sys_read(fd, buf, (off_t)nbytes));
 #endif

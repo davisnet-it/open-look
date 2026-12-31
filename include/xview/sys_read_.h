@@ -11,10 +11,11 @@
 #if !defined(SYS_READ__H)
 #define SYS_READ__H
 
+#include <sys/types.h>
 #include <xview/pkg.h>
 #include <xview_private/ntfy.h>
 
 
-pkg_private int notify_read(int fd, char *buf, int nbytes);
+pkg_private ssize_t notify_read(int fd, void *buf, size_t nbytes);
 
 #endif

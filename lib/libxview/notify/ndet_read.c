@@ -20,11 +20,8 @@ extern int      notify_exclude_fd;
 static int      ndet_read_done;
 static Notify_client ndet_read_nclient = (Notify_client) & ndet_read_done;
 
-extern int
-read(fd, buf, nbytes)
-    register int    fd;
-    char           *buf;
-    int             nbytes;
+ssize_t
+read(int fd, void *buf, size_t nbytes)
 {
     int             ndelay;
     Notify_error    return_code;
