@@ -3322,8 +3322,26 @@ int type ;
         }
       else
         {
-          CEDB("CE- no generic tns background color found\n") ;
-          bg = (XPixel) xv_get(X->cms, CMS_BACKGROUND_PIXEL) ;
+          char rgb[32] ;
+          int palette_index ;
+
+          /* Use the existing icon palette when CE is unavailable. */
+          if (type == FT_APP || type == FT_SYS || type == FT_BAD_LINK)
+            palette_index = FM_APP_COLOR ;
+          else if (type == FT_DOC)
+            palette_index = FM_DOC_COLOR ;
+          else
+            palette_index = Fm->folder_color ;
+
+          snprintf(rgb, sizeof(rgb), "%u %u %u",
+                   (unsigned int) Fm->red[palette_index],
+                   (unsigned int) Fm->green[palette_index],
+                   (unsigned int) Fm->blue[palette_index]) ;
+
+          bg = convert_color_string(rgb) ;
+
+          if (bg == DS_NULL_CMS_INDEX)
+            bg = (XPixel) xv_get(X->cms, CMS_BACKGROUND_PIXEL) ;
         }
     }
 
